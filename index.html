@@ -1,0 +1,1026 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TriSector Technology LLC — Risk &amp; Readiness Advisor</title>
+  <!-- Favicon & App Icon -->
+  <link rel="icon" href="./logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="./logo.png" />
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .hero-banner {
+      background-color: #0b192c;
+      background-image:
+        linear-gradient(95deg, rgba(11, 25, 44, 0.94) 0%, rgba(11, 25, 44, 0.80) 52%, rgba(11, 25, 44, 0.28) 100%),
+        url('./hero.jpg');
+      background-size: cover;
+      background-position: right center;
+    }
+    @keyframes fadeSlideUp {
+      0% { opacity: 0; transform: translateY(10px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in {
+      animation: fadeSlideUp 0.25s ease-out forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 antialiased flex flex-col pb-20 sm:pb-0">
+
+  <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
+  <div id="toast-container" class="fixed bottom-20 sm:bottom-5 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+
+  <!-- ==================== MINIMAL APP HEADER ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- TriSector Brand -->
+      <button onclick="openView('home')" class="flex items-center gap-3 text-left group">
+        <div class="w-10 h-10 rounded-xl bg-white border border-slate-200 p-1 flex items-center justify-center overflow-hidden shadow-sm shrink-0">
+          <img src="./logo.png" alt="TriSector Technology LLC" class="w-full h-full object-contain" onerror="if(!this.dataset.triedJpg){this.dataset.triedJpg='1'; this.src='./logo.jpg';} else {this.style.display='none'; this.nextElementSibling.classList.remove('hidden');}" />
+          <svg class="hidden w-6 h-6 text-sky-700" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polygon points="12 2 22 20 2 20"></polygon>
+            <line x1="12" y1="2" x2="12" y2="20"></line>
+          </svg>
+        </div>
+        <div>
+          <span class="font-extrabold text-slate-900 text-sm sm:text-base tracking-tight block leading-none group-hover:text-sky-700 transition-colors">TriSector Technology</span>
+          <span class="text-[11px] text-slate-500 hidden sm:block mt-0.5">IT Solutions • Water Intelligence • Environmental Innovation</span>
+        </div>
+      </button>
+
+      <!-- Desktop Minimal Navigation -->
+      <nav class="hidden sm:flex items-center gap-1.5" aria-label="Primary Navigation">
+        <button id="nav-home" onclick="openView('home')" class="px-3.5 py-2 rounded-xl text-sm font-bold bg-slate-900 text-white transition-all">Home</button>
+        <button id="nav-capabilities" onclick="openView('capabilities')" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-all">Capabilities</button>
+        <button id="nav-contact" onclick="openConsultation()" class="ml-1 px-4 py-2 rounded-xl text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm transition-all">
+          Request Consultation
+        </button>
+      </nav>
+
+      <!-- Mobile Quick Consult CTA -->
+      <button onclick="openConsultation()" class="sm:hidden px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-600 hover:bg-emerald-700 text-white shadow-sm">
+        Consult →
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN APP CONTENT ==================== -->
+  <main class="flex-1 w-full">
+
+    <!-- ================================================================== -->
+    <!-- VIEW 1: CLEAN HOME SCREEN (3 CORE PATHWAYS)                        -->
+    <!-- ================================================================== -->
+    <section id="view-home" class="app-view animate-in">
+      <!-- Single Strong Executive Hero Image -->
+      <div class="hero-banner text-white border-b border-slate-800/60">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 py-11 sm:py-16">
+          <div class="max-w-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-slate-950/60 border border-white/20 text-emerald-300 text-xs font-semibold mb-4 backdrop-blur-sm">
+              <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+              TriSector Technology LLC • Technical Advisory
+            </div>
+            <h1 class="text-2xl sm:text-4xl font-extrabold tracking-tight leading-tight">
+              Clarify Risk. Strengthen Operations. Partner with Technical Experts.
+            </h1>
+            <p class="text-sm sm:text-base text-slate-200 mt-3 leading-relaxed">
+              Select a focused 1-minute review below to benchmark your current posture, get practical recommendations, and see where TriSector can deliver deeper engineering, GIS, or preparedness support.
+            </p>
+            <div class="flex flex-wrap items-center gap-2 mt-5 text-[11px] font-semibold text-slate-200">
+              <span class="px-2.5 py-1 rounded-lg bg-slate-950/55 border border-white/15 backdrop-blur-sm">GIS &amp; Site Mapping</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-950/55 border border-white/15 backdrop-blur-sm">Environmental Intelligence</span>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-950/55 border border-white/15 backdrop-blur-sm">Infrastructure &amp; Preparedness</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3 Core Pathways -->
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 -mt-6 pb-12">
+        <div id="pathways-grid" class="grid md:grid-cols-3 gap-5"></div>
+
+        <!-- Credibility & Consultation Strip -->
+        <div class="mt-8 rounded-3xl bg-white border border-slate-200 shadow-sm p-6 sm:p-7 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+          <div class="space-y-1.5 max-w-xl">
+            <span class="text-xs font-bold uppercase tracking-wider text-sky-700">Multi-Sector Technical Consulting</span>
+            <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">Need hands-on technical execution?</h2>
+            <p class="text-sm text-slate-600 leading-relaxed">
+              From regulated IT infrastructure and MFA workflows to OSHA/EPA/USDA compliance systems, SI/AI modeling, and environmental/geospatial analytics—TriSector bridges all three sectors under one roof.
+            </p>
+          </div>
+          <div class="flex flex-wrap sm:flex-nowrap items-center gap-2.5 w-full md:w-auto shrink-0">
+            <button onclick="openView('capabilities')" class="flex-1 md:flex-initial px-4 py-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs sm:text-sm transition-all">
+              View Capabilities
+            </button>
+            <button onclick="openConsultation()" class="flex-1 md:flex-initial px-5 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm shadow-sm transition-all">
+              Contact TriSector →
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- VIEW 2: FOCUSED 5-QUESTION ASSESSMENT + INSIGHTS & CONSULTATION    -->
+    <!-- ================================================================== -->
+    <section id="view-assessment" class="app-view hidden max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-10 animate-in">
+      <button onclick="openView('home')" class="inline-flex items-center gap-1.5 text-xs font-bold text-slate-500 hover:text-slate-900 mb-5 transition-colors">
+        ← Back to Pathways
+      </button>
+
+      <div class="rounded-3xl bg-white border border-slate-200 shadow-sm overflow-hidden">
+        <!-- Header -->
+        <div class="p-6 sm:p-7 border-b border-slate-100 flex flex-wrap items-center justify-between gap-4">
+          <div class="flex items-center gap-3.5">
+            <div id="assess-icon" class="w-12 h-12 rounded-2xl bg-slate-100 flex items-center justify-center text-2xl shrink-0">🛡️</div>
+            <div>
+              <span id="assess-kicker" class="text-[11px] font-bold uppercase tracking-wider text-sky-700">5-Question Executive Review</span>
+              <h2 id="assess-title" class="text-xl sm:text-2xl font-extrabold text-slate-900 leading-tight">Business Risk Assessment</h2>
+            </div>
+          </div>
+          <span id="assess-step-pill" class="px-3 py-1 rounded-full bg-slate-100 text-slate-700 text-xs font-bold">0 / 5 Answered</span>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full h-1.5 bg-slate-100">
+          <div id="assess-progress-bar" class="h-full bg-emerald-600 transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <!-- Questions Panel -->
+        <div id="assess-questions-panel" class="p-6 sm:p-8 space-y-4">
+          <div id="assess-questions-list" class="space-y-3.5"></div>
+
+          <div class="pt-4 flex flex-wrap items-center justify-between gap-3 border-t border-slate-100">
+            <button onclick="clearAssessmentAnswers()" class="px-3.5 py-2 rounded-xl text-xs font-semibold text-slate-500 hover:bg-slate-100 transition-all">
+              Reset Answers
+            </button>
+            <button id="assess-submit-btn" onclick="submitAssessment()" class="px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-40 disabled:cursor-not-allowed text-white font-bold text-sm transition-all shadow-sm">
+              Generate Assessment Insights →
+            </button>
+          </div>
+        </div>
+
+        <!-- Concise Results & TriSector Advisory Panel -->
+        <div id="assess-result-panel" class="hidden p-6 sm:p-8 space-y-6 animate-in">
+          <!-- Score Banner -->
+          <div class="rounded-2xl bg-slate-900 text-white p-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div>
+              <div class="text-xs font-bold uppercase tracking-wider text-emerald-400">Assessment Summary</div>
+              <div class="flex items-baseline gap-3 mt-1">
+                <span id="res-score-num" class="text-5xl font-extrabold tracking-tight">70%</span>
+                <span id="res-score-band" class="px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold">Moderate Readiness</span>
+              </div>
+              <p id="res-score-note" class="text-xs text-slate-300 mt-2"></p>
+            </div>
+            <div class="flex sm:flex-col gap-2">
+              <button onclick="editAssessmentAnswers()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-all">
+                Edit Answers
+              </button>
+              <button onclick="copyExecutiveSummary()" class="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/20 text-white text-xs font-bold transition-all">
+                Copy Summary
+              </button>
+            </div>
+          </div>
+
+          <!-- 1. Primary Insight & Immediate Recommendation -->
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div class="rounded-2xl bg-slate-50 border border-slate-200 p-5">
+              <span id="res-insight-label" class="text-[11px] font-extrabold uppercase tracking-wider text-rose-700">Key Priority Identified</span>
+              <h3 id="res-insight-title" class="text-base font-extrabold text-slate-900 mt-1.5"></h3>
+              <p id="res-insight-desc" class="text-xs sm:text-sm text-slate-600 mt-1.5 leading-relaxed"></p>
+            </div>
+
+            <div class="rounded-2xl bg-emerald-50 border border-emerald-200 p-5">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-800">Recommended First Step</span>
+              <h3 id="res-rec-title" class="text-base font-extrabold text-slate-900 mt-1.5"></h3>
+              <p id="res-rec-desc" class="text-xs sm:text-sm text-slate-700 mt-1.5 leading-relaxed"></p>
+            </div>
+          </div>
+
+          <!-- 2. How TriSector Provides Deeper Assistance -->
+          <div class="rounded-2xl bg-gradient-to-br from-slate-900 to-sky-950 text-white p-6 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-sky-300">How TriSector Technology Can Help</span>
+              <span id="res-division-tag" class="px-2.5 py-0.5 rounded-full bg-white/10 text-emerald-300 text-[11px] font-semibold">IT &amp; Cybersecurity</span>
+            </div>
+            <h3 id="res-help-headline" class="text-lg font-extrabold leading-snug"></h3>
+            <ul id="res-help-bullets" class="space-y-2 text-xs sm:text-sm text-slate-200"></ul>
+
+            <div class="pt-2 flex flex-wrap items-center gap-3">
+              <button onclick="consultWithResults()" class="px-5 py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm transition-all shadow-lg">
+                Request Consultation with These Results →
+              </button>
+              <button onclick="openView('capabilities')" class="px-4 py-3 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-xs sm:text-sm transition-all">
+                Explore Capabilities
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- VIEW 3: CAPABILITIES & CREDIBILITY SHOWCASE                        -->
+    <!-- ================================================================== -->
+    <section id="view-capabilities" class="app-view hidden max-w-5xl mx-auto px-4 sm:px-6 py-8 sm:py-12 space-y-8 animate-in">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-sky-700">TriSector Technology LLC</span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Core Technical Capabilities</h1>
+          <p class="text-sm text-slate-600 mt-1.5 max-w-2xl">
+            Degree-backed engineering and multi-sector consulting uniting regulated IT, synthetic intelligence, and environmental/geospatial analytics.
+          </p>
+        </div>
+        <button onclick="openConsultation('General Capabilities Inquiry')" class="px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-sm shrink-0">
+          Request Consultation →
+      <!-- 3 Core Divisions (Clean Icon-Led Layout — No Decorative Banners) -->
+      <div class="grid md:grid-cols-3 gap-5">
+        <!-- IT & Cybersecurity -->
+        <div class="rounded-3xl bg-white border border-slate-200 border-t-4 border-t-sky-600 shadow-sm p-6 flex flex-col">
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <div class="w-11 h-11 rounded-2xl bg-sky-50 border border-sky-100 text-sky-700 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+              </svg>
+            </div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Division 01</span>
+          </div>
+          <h2 class="text-lg font-extrabold text-slate-900">IT &amp; Cybersecurity</h2>
+          <p class="text-xs text-slate-600 mt-1 mb-4">Regulated digital infrastructure built for reliability and zero-trust access.</p>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-700 mb-6 flex-1">
+            <li>• Secure networking &amp; endpoint protection</li>
+            <li>• Identity access, RBAC &amp; MFA workflows</li>
+            <li>• Cloud documentation &amp; backup automation</li>
+          </ul>
+          <button onclick="openConsultation('IT & Cybersecurity Consulting')" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-900 hover:text-white text-slate-900 font-bold text-xs transition-all">
+            Discuss IT &amp; Security →
+          </button>
+        </div>
+
+        <!-- Environmental & Geospatial -->
+        <div class="rounded-3xl bg-white border border-slate-200 border-t-4 border-t-emerald-600 shadow-sm p-6 flex flex-col">
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <div class="w-11 h-11 rounded-2xl bg-emerald-50 border border-emerald-100 text-emerald-700 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" />
+              </svg>
+            </div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Division 02</span>
+          </div>
+          <h2 class="text-lg font-extrabold text-slate-900">Environmental &amp; Geospatial</h2>
+          <p class="text-xs text-slate-600 mt-1 mb-4">Field-to-cloud environmental telemetry, GIS mapping, and subsurface diagnostics.</p>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-700 mb-6 flex-1">
+            <li>• Water, soil, and air modeling &amp; IoT sensors</li>
+            <li>• NDVI, multispectral, and thermal imaging</li>
+            <li>• Ground-penetrating radar (GPR) &amp; RF analysis</li>
+          </ul>
+          <button onclick="openConsultation('Environmental & Geospatial Project')" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-900 hover:text-white text-slate-900 font-bold text-xs transition-all">
+            Discuss Geospatial Work →
+          </button>
+        </div>
+
+        <!-- Synthetic Intelligence & Compliance -->
+        <div class="rounded-3xl bg-white border border-slate-200 border-t-4 border-t-amber-500 shadow-sm p-6 flex flex-col">
+          <div class="flex items-center justify-between gap-3 mb-4">
+            <div class="w-11 h-11 rounded-2xl bg-amber-50 border border-amber-100 text-amber-700 flex items-center justify-center shrink-0">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" />
+              </svg>
+            </div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Division 03</span>
+          </div>
+          <h2 class="text-lg font-extrabold text-slate-900">SI / AI &amp; Compliance Systems</h2>
+          <p class="text-xs text-slate-600 mt-1 mb-4">Applied operational modeling paired with audit-ready regulatory workflows.</p>
+          <ul class="space-y-2 text-xs sm:text-sm text-slate-700 mb-6 flex-1">
+            <li>• Synthetic geospatial, radar &amp; scientific modeling</li>
+            <li>• OSHA, EPA &amp; USDA digital compliance workflows</li>
+            <li>• Funding &amp; grant technical documentation support</li>
+          </ul>
+          <button onclick="openConsultation('SI/AI & Compliance Systems')" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-900 hover:text-white text-slate-900 font-bold text-xs transition-all">
+            Discuss SI/AI &amp; Compliance →
+          </button>
+        </div>
+      </div>
+
+      <!-- Structured Engagement Models -->
+      <div class="rounded-3xl bg-white border border-slate-200 p-6 sm:p-8">
+        <div class="mb-5">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Flexible Engagement</span>
+          <h2 class="text-xl font-extrabold text-slate-900 mt-1">How Clients Work with TriSector</h2>
+        </div>
+        <div class="grid sm:grid-cols-3 gap-4">
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-bold text-sky-700 uppercase">Tier 1 • Ongoing Support</div>
+            <div class="font-extrabold text-slate-900 mt-1">Managed IT &amp; Compliance</div>
+            <p class="text-xs text-slate-600 mt-1">Continuous security, MFA governance, and audit-ready regulatory records.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-bold text-emerald-700 uppercase">Tier 2 • Project-Based</div>
+            <div class="font-extrabold text-slate-900 mt-1">Site &amp; Technical Assessments</div>
+            <p class="text-xs text-slate-600 mt-1">Targeted cybersecurity audits, NDVI/thermal/GPR surveys, or grant tech scoping.</p>
+          </div>
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-bold text-amber-700 uppercase">Tier 3 • Specialized</div>
+            <div class="font-extrabold text-slate-900 mt-1">SI/AI &amp; Multi-Sector Systems</div>
+            <p class="text-xs text-slate-600 mt-1">Custom telemetry pipelines, predictive modeling, and multi-site infrastructure.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================== -->
+    <!-- VIEW 4: REQUEST CONSULTATION / CONTACT TRISECTOR                   -->
+    <!-- ================================================================== -->
+    <section id="view-contact" class="app-view hidden max-w-3xl mx-auto px-4 sm:px-6 py-8 sm:py-12 animate-in">
+      <div class="rounded-3xl bg-white border border-slate-200 shadow-sm overflow-hidden">
+        <div class="bg-slate-900 text-white p-6 sm:p-8">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Contact TriSector Technology LLC</span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold mt-1">Request a Technical Consultation</h1>
+          <p class="text-xs sm:text-sm text-slate-300 mt-1.5">
+            Share your goals or attach your review results for a focused discovery conversation—no obligation.
+          </p>
+        </div>
+
+        <!-- Attached Assessment Context Banner (shown when arriving from a result) -->
+        <div id="attached-context-box" class="hidden mx-6 sm:mx-8 mt-6 p-4 rounded-2xl bg-emerald-50 border border-emerald-200 flex items-start justify-between gap-3">
+          <div>
+            <div class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-800">✓ Assessment Summary Attached</div>
+            <div id="attached-context-text" class="text-xs sm:text-sm font-semibold text-slate-900 mt-0.5"></div>
+          </div>
+          <button onclick="clearAttachedContext()" class="text-xs font-bold text-slate-500 hover:text-slate-900 shrink-0">Remove</button>
+        </div>
+
+        <!-- Form Panel -->
+        <form id="consultation-form" onsubmit="submitConsultation(event)" class="p-6 sm:p-8 space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Full Name *</label>
+              <input id="c-name" type="text" required placeholder="Alex Morgan" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-slate-900" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Organization / Property *</label>
+              <input id="c-org" type="text" required placeholder="Business, Farm, or Nonprofit Name" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-slate-900" />
+            </div>
+          </div>
+
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Email Address *</label>
+              <input id="c-email" type="email" required placeholder="name@organization.com" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-slate-900" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Phone (Optional)</label>
+              <input id="c-phone" type="tel" placeholder="(555) 123-4567" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-slate-900" />
+            </div>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">Primary Area of Interest</label>
+            <select id="c-topic" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:border-slate-900">
+              <option value="Business Risk & Cybersecurity">Business Risk, IT &amp; Cybersecurity</option>
+              <option value="Property & Environmental Assessment">Property, Environmental &amp; Geospatial Analytics</option>
+              <option value="Preparedness, Compliance & Grants">Preparedness, Compliance (OSHA/EPA/USDA) &amp; Funding</option>
+              <option value="SI / AI & Multi-Sector Consulting">SI / AI Modeling &amp; Multi-Sector Consulting</option>
+            </select>
+          </div>
+
+          <div>
+            <label class="block text-xs font-bold text-slate-700 mb-1">How can TriSector help?</label>
+            <textarea id="c-notes" rows="4" required placeholder="Briefly describe your goals, timeline, regulatory requirements, or site challenges..." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-slate-900"></textarea>
+          </div>
+
+          <div class="pt-2 flex flex-wrap items-center justify-between gap-3">
+            <span class="text-xs text-slate-500">Typical response within 1 business day.</span>
+            <button type="submit" class="px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-extrabold text-sm shadow-sm transition-all">
+              Send Consultation Request →
+            </button>
+          </div>
+        </form>
+
+        <!-- Confirmation Panel -->
+        <div id="consultation-success" class="hidden p-6 sm:p-8 text-center space-y-4">
+          <div class="w-14 h-14 rounded-2xl bg-emerald-100 text-emerald-700 flex items-center justify-center text-2xl mx-auto">✓</div>
+          <h2 class="text-xl font-extrabold text-slate-900">Consultation Request Prepared</h2>
+          <p id="consultation-success-msg" class="text-sm text-slate-600 max-w-md mx-auto leading-relaxed"></p>
+          <div class="flex flex-wrap justify-center gap-2.5 pt-2">
+            <button onclick="copyInquiryBrief()" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs">
+              Copy Inquiry Brief
+            </button>
+            <button onclick="resetConsultationForm()" class="px-4 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs">
+              Return Home
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== DESKTOP FOOTER ==================== -->
+  <footer class="hidden sm:block bg-white border-t border-slate-200 py-5 px-6 mt-auto">
+    <div class="max-w-5xl mx-auto flex items-center justify-between text-xs text-slate-500">
+      <div><strong class="text-slate-800">TriSector Technology LLC</strong> • Regulated IT • SI/AI • Environmental &amp; Geospatial Consulting</div>
+      <div class="flex items-center gap-4">
+        <button onclick="openView('home')" class="hover:text-slate-900">Home</button>
+        <button onclick="openView('capabilities')" class="hover:text-slate-900">Capabilities</button>
+        <button onclick="openConsultation()" class="text-emerald-700 font-bold hover:underline">Request Consultation</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== MOBILE APP-LIKE BOTTOM BAR ==================== -->
+  <nav class="sm:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 grid grid-cols-3 h-16 px-2" aria-label="Mobile Navigation">
+    <button id="mnav-home" onclick="openView('home')" class="flex flex-col items-center justify-center gap-1 text-slate-900 font-bold">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6" />
+      </svg>
+      <span class="text-[11px]">Home</span>
+    </button>
+    <button id="mnav-capabilities" onclick="openView('capabilities')" class="flex flex-col items-center justify-center gap-1 text-slate-500 font-semibold">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10" />
+      </svg>
+      <span class="text-[11px]">Capabilities</span>
+    </button>
+    <button id="mnav-contact" onclick="openConsultation()" class="flex flex-col items-center justify-center gap-1 text-emerald-700 font-bold">
+      <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
+      </svg>
+      <span class="text-[11px]">Consult</span>
+    </button>
+  </nav>
+
+  <!-- ==================== APPLICATION LOGIC ==================== -->
+  <script>
+    // -------------------- 3 CORE ADVISORY PATHWAYS --------------------
+    const PATHWAYS = {
+      business: {
+        id: 'business',
+        name: 'Business Risk Assessment',
+        shortName: 'Business Risk',
+        icon: `<svg class="w-6 h-6 text-sky-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>`,
+        iconBg: 'bg-sky-50 border-sky-100',
+        badge: 'IT, Cyber & Continuity',
+        tagline: 'Evaluate cybersecurity, MFA/identity controls, backups, and operational continuity.',
+        division: 'IT & Cybersecurity Division',
+        contactTopic: 'Business Risk & Cybersecurity',
+        helpHeadline: 'Harden your infrastructure without enterprise bloat.',
+        helpBullets: [
+          '• Zero-trust MFA, identity lifecycle, and endpoint protection rollout',
+          '• Automated 3-2-1 backup architecture and ransomware recovery testing',
+          '• Ongoing regulated IT support aligned with your operational realities'
+        ],
+        questions: [
+          {
+            q: 'Is Multi-Factor Authentication (MFA) enforced on all email, banking, and cloud admin accounts?',
+            insightTitle: 'Critical Accounts Exposed to Password Attacks',
+            insightDesc: 'Without MFA, a single compromised credential can grant full access to financial systems, email, and client records.',
+            recTitle: 'Enable app-based MFA on core accounts immediately',
+            recDesc: 'Start with email, banking, and accounting portals this week—blocking the vast majority of automated account takeovers.'
+          },
+          {
+            q: 'Are critical business files automatically backed up off-site and tested for clean restoration?',
+            insightTitle: 'Recovery Vulnerability in the Event of Outage or Ransomware',
+            insightDesc: 'Untested or local-only backups often fail when needed most, risking prolonged downtime or permanent data loss.',
+            recTitle: 'Audit your backup locations and run a 1-file restore test',
+            recDesc: 'Confirm you have an offline or immutable cloud copy of financial and operational records and verify it restores cleanly.'
+          },
+          {
+            q: 'Are work computers, networks, and remote access gateways centrally protected and patched?',
+            insightTitle: 'Endpoint & Network Patch Gaps',
+            insightDesc: 'Unmanaged laptops and outdated routers are the most common entry points for malware and unauthorized network access.',
+            recTitle: 'Turn on automatic security updates across all work devices',
+            recDesc: 'Audit every workstation and router to ensure automatic OS updates and active endpoint protection are running.'
+          },
+          {
+            q: 'Is user access reviewed regularly so former staff or vendors no longer hold active logins?',
+            insightTitle: 'Orphaned Credentials & Unmanaged Access',
+            insightDesc: 'Lingering accounts create silent security and compliance exposure across cloud tools and client portals.',
+            recTitle: 'Run a 15-minute user access audit across key tools',
+            recDesc: 'Remove inactive accounts and assign role-based permissions so each person only accesses what they need.'
+          },
+          {
+            q: 'Do you have a documented response plan for a cyber incident, outage, or key-person absence?',
+            insightTitle: 'Operational Continuity Depends on Ad-Hoc Decisions',
+            insightDesc: 'Without a clear contact and escalation sheet, the first hour of an outage or breach is lost to guesswork.',
+            recTitle: 'Document a 1-page escalation and emergency contact sheet',
+            recDesc: 'List IT support, bank fraud lines, insurance contacts, and critical recovery steps in one accessible place.'
+          }
+        ],
+        allGood: {
+          insightTitle: 'Strong Foundational Security Posture',
+          insightDesc: 'Your core IT, identity, and continuity controls are well established—positioning you for advanced governance or compliance audits.',
+          recTitle: 'Schedule an annual architecture & threat review',
+          recDesc: 'Validate firewall rules, test incident response procedures, and align documentation with upcoming regulatory or insurance renewals.'
+        }
+      },
+
+      property: {
+        id: 'property',
+        name: 'Property & Environmental Assessment',
+        shortName: 'Property & Env',
+        icon: `<svg class="w-6 h-6 text-emerald-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7" /></svg>`,
+        iconBg: 'bg-emerald-50 border-emerald-100',
+        badge: 'Land, Water & Geospatial',
+        tagline: 'Assess flood exposure, water/soil telemetry, drainage, and environmental site risks.',
+        division: 'Environmental & Geospatial Division',
+        contactTopic: 'Property & Environmental Assessment',
+        helpHeadline: 'Turn site uncertainty into actionable geospatial & environmental intelligence.',
+        helpBullets: [
+          '• Water, soil, and air modeling backed by continuous IoT telemetry',
+          '• High-resolution NDVI, multispectral, and thermal imaging surveys',
+          '• Ground-penetrating radar (GPR) & RF subsurface diagnostics'
+        ],
+        questions: [
+          {
+            q: 'Have you mapped your property’s official flood zone, watershed flow, and drainage bottlenecks?',
+            insightTitle: 'Unmapped Flood & Stormwater Exposure',
+            insightDesc: 'Heavy rainfall events can damage structures, roads, and soils when drainage paths and flood zones aren’t documented.',
+            recTitle: 'Pull your FEMA flood map and walk key drainage paths',
+            recDesc: 'Document low-lying areas, culvert conditions, and runoff directions before seasonal storms arrive.'
+          },
+          {
+            q: 'Has on-site water quality (wells, runoff, or retention basins) been tested within the past 12 months?',
+            insightTitle: 'Baseline Water Quality Is Unverified',
+            insightDesc: 'Agricultural runoff, seasonal shifts, or aging infrastructure can alter water quality without visible warning signs.',
+            recTitle: 'Establish a baseline water sampling & monitoring schedule',
+            recDesc: 'Test primary water sources annually and log results to detect subtle trends early.'
+          },
+          {
+            q: 'Are fuels, oils, chemicals, or fertilizers stored on secondary containment away from drains and water?',
+            insightTitle: 'On-Site Spill & Contamination Liability',
+            insightDesc: 'Uncontained storage near floor drains, soils, or wellheads creates high-cost environmental remediation risk.',
+            recTitle: 'Move hazardous materials onto secondary containment',
+            recDesc: 'Place drums and containers on rated spill trays and stage absorbent kits within easy reach.'
+          },
+          {
+            q: 'Do you have current baseline imagery or soil/subsurface data (e.g., drainage, utilities, erosion)?',
+            insightTitle: 'Opportunity: Leverage Geospatial & Subsurface Visibility',
+            insightDesc: 'Relying on visual checks alone misses early crop/vegetation stress, thermal leaks, or subsurface anomalies.',
+            recTitle: 'Compile parcel GIS and USDA soil data for your site',
+            recDesc: 'Use baseline mapping to identify areas where NDVI, thermal, or GPR/RF surveys would deliver the highest ROI.'
+          },
+          {
+            q: 'Are environmental records, permits, and utility shutoff locations clearly documented for site personnel?',
+            insightTitle: 'Site Safety & Environmental Documentation Gaps',
+            insightDesc: 'During an inspection or utility emergency, unlabeled shutoffs and missing site records cause costly delays.',
+            recTitle: 'Label main shutoffs and centralize site maps',
+            recDesc: 'Keep a single site binder or digital folder with shutoff locations, permits, and inspection logs.'
+          }
+        ],
+        allGood: {
+          insightTitle: 'Well-Managed Property & Environmental Baseline',
+          insightDesc: 'Your site fundamentals are strong. Next-level value comes from predictive telemetry and spectral/subsurface analytics.',
+          recTitle: 'Explore automated IoT monitoring or spectral imaging',
+          recDesc: 'Pair your existing site practices with continuous sensor alerts or periodic NDVI/thermal modeling.'
+        }
+      },
+
+      preparedness: {
+        id: 'preparedness',
+        name: 'Preparedness Review',
+        shortName: 'Preparedness',
+        icon: `<svg class="w-6 h-6 text-amber-700" fill="none" stroke="currentColor" viewBox="0 0 24 24" stroke-width="2"><path stroke-linecap="round" stroke-linejoin="round" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4" /></svg>`,
+        iconBg: 'bg-amber-50 border-amber-100',
+        badge: 'Compliance, Grants & Ops',
+        tagline: 'Benchmark audit-ready compliance, grant/funding eligibility, and operational resilience.',
+        division: 'Compliance & Multi-Sector Advisory',
+        contactTopic: 'Preparedness, Compliance & Grants',
+        helpHeadline: 'Stay audit-ready, grant-eligible, and operationally resilient year-round.',
+        helpBullets: [
+          '• Digital compliance systems for OSHA, EPA, USDA, and state oversight',
+          '• Technical scoping, budgets, and readiness support for grant funding',
+          '• SI/AI-enhanced reporting, asset tracking, and operational automation'
+        ],
+        questions: [
+          {
+            q: 'Are licenses, insurance policies, permits, and regulatory records organized in one audit-ready location?',
+            insightTitle: 'Audit & Renewal Friction from Scattered Records',
+            insightDesc: 'Disorganized compliance paperwork increases the risk of missed renewals, delayed claims, or audit findings.',
+            recTitle: 'Consolidate core permits, policies, and renewals into one tracker',
+            recDesc: 'Set 30-day advance reminders for every regulatory filing, license, and insurance policy.'
+          },
+          {
+            q: 'Are your digital workflows aligned with applicable OSHA, EPA, USDA, or industry standards?',
+            insightTitle: 'Regulatory Workflow Gaps',
+            insightDesc: 'Manual paper logs and informal sign-offs make it difficult to demonstrate compliance during an inspection.',
+            recTitle: 'Standardize timestamped checklists for recurring inspections',
+            recDesc: 'Move high-priority safety or environmental logs into a structured digital format with clear ownership.'
+          },
+          {
+            q: 'Are core funding registrations (EIN, Good Standing, UEI/SAM.gov, financial summaries) ready if a grant opens?',
+            insightTitle: 'Opportunity: Unlock Grant & Public Funding Readiness',
+            insightDesc: 'Many organizations miss high-value federal, state, or USDA grants simply because prerequisite registrations take weeks.',
+            recTitle: 'Assemble a reusable “Funding Packet” ahead of deadlines',
+            recDesc: 'Verify EIN/Good Standing, start free UEI/SAM.gov registration if pursuing federal funds, and save 2 years of financials.'
+          },
+          {
+            q: 'Do you maintain an updated inventory of critical equipment, vendors, and replacement values?',
+            insightTitle: 'Incomplete Asset & Vendor Visibility',
+            insightDesc: 'Missing serial numbers, valuations, and vendor emergency lines slow down both insurance recovery and grant budgeting.',
+            recTitle: 'Log your top 10 critical assets and key utility/vendor contacts',
+            recDesc: 'Keep a simple spreadsheet with replacement values, warranty dates, and 24/7 vendor contacts.'
+          },
+          {
+            q: 'Do you review your operational, technical, and seasonal risks on a scheduled basis?',
+            insightTitle: 'Reactive Rather Than Proactive Preparedness',
+            insightDesc: 'Addressing risks only after a storm, audit, or outage is far more expensive than a quarterly check-in.',
+            recTitle: 'Establish a brief quarterly readiness review',
+            recDesc: 'Block 30 minutes each quarter to review backups, site conditions, compliance dates, and upcoming funding cycles.'
+          }
+        ],
+        allGood: {
+          insightTitle: 'High Operational & Compliance Readiness',
+          insightDesc: 'Your organization maintains strong documentation, funding readiness, and resilience habits.',
+          recTitle: 'Scale with automated compliance & SI/AI reporting',
+          recDesc: 'Consider connecting field data, compliance sign-offs, and executive reporting into a unified workflow.'
+        }
+      }
+    };
+
+    const PATHWAY_ORDER = ['business', 'property', 'preparedness'];
+    const STORAGE_KEY = 'trisector_advisor_v1';
+
+    let appState = {
+      scores: {},   // { business: 80, ... }
+      answers: {}   // { business: [2, 1, 0, 2, 2], ... }
+    };
+
+    let activePathwayId = 'business';
+    let workingAnswers = [];
+    let latestResult = null;
+    let attachedConsultationContext = null;
+    let lastSubmittedBrief = '';
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) appState = { ...appState, ...JSON.parse(raw) };
+      } catch (e) {}
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(appState));
+      } catch (e) {}
+    }
+
+    // -------------------- TOAST & CLIPBOARD HELPERS --------------------
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'pointer-events-auto px-4 py-3 rounded-xl bg-slate-900 text-emerald-300 border border-emerald-500/40 shadow-xl text-xs font-semibold transition-all';
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 250);
+      }, 3000);
+    }
+
+    function copyTextFallback(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (e) {
+        showToast('Could not copy automatically.');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // -------------------- NAVIGATION --------------------
+    function openView(viewId) {
+      ['home', 'assessment', 'capabilities', 'contact'].forEach(id => {
+        document.getElementById(`view-${id}`).classList.toggle('hidden', id !== viewId);
+      });
+
+      // Desktop nav active state
+      const navHome = document.getElementById('nav-home');
+      const navCap = document.getElementById('nav-capabilities');
+      if (navHome && navCap) {
+        navHome.className = (viewId === 'home' || viewId === 'assessment')
+          ? 'px-3.5 py-2 rounded-xl text-sm font-bold bg-slate-900 text-white transition-all'
+          : 'px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-all';
+        navCap.className = viewId === 'capabilities'
+          ? 'px-3.5 py-2 rounded-xl text-sm font-bold bg-slate-900 text-white transition-all'
+          : 'px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-all';
+      }
+
+      // Mobile bottom nav active state
+      ['home', 'capabilities', 'contact'].forEach(id => {
+        const mbtn = document.getElementById(`mnav-${id}`);
+        if (!mbtn) return;
+        const isCurrent = id === viewId || (id === 'home' && viewId === 'assessment');
+        if (id === 'contact') {
+          mbtn.className = isCurrent
+            ? 'flex flex-col items-center justify-center gap-0.5 text-emerald-700 font-extrabold'
+            : 'flex flex-col items-center justify-center gap-0.5 text-emerald-600 font-semibold';
+        } else {
+          mbtn.className = isCurrent
+            ? 'flex flex-col items-center justify-center gap-0.5 text-slate-900 font-extrabold'
+            : 'flex flex-col items-center justify-center gap-0.5 text-slate-500 font-semibold';
+        }
+      });
+
+      if (viewId === 'home') renderHomePathways();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // -------------------- RENDER 3 HOME PATHWAYS --------------------
+    function renderHomePathways() {
+      const grid = document.getElementById('pathways-grid');
+      grid.innerHTML = PATHWAY_ORDER.map(id => {
+        const p = PATHWAYS[id];
+        const score = appState.scores[id];
+        const hasScore = typeof score === 'number';
+        const statusPill = hasScore
+          ? `<span class="px-2.5 py-1 rounded-full text-xs font-extrabold ${score >= 80 ? 'bg-emerald-100 text-emerald-800' : score >= 50 ? 'bg-amber-100 text-amber-800' : 'bg-rose-100 text-rose-800'}">Score: ${score}%</span>`
+          : `<span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 text-slate-600">${p.badge}</span>`;
+
+        return `
+          <div onclick="startPathway('${id}')" class="cursor-pointer group rounded-3xl bg-white border border-slate-200 hover:border-sky-500 shadow-sm hover:shadow-md transition-all p-6 flex flex-col justify-between gap-6">
+            <div>
+              <div class="flex items-start justify-between gap-3 mb-4">
+                <div class="w-12 h-12 rounded-2xl ${p.iconBg} border flex items-center justify-center shrink-0">${p.icon}</div>
+                ${statusPill}
+              </div>
+              <h2 class="text-lg font-extrabold text-slate-900 group-hover:text-sky-700 transition-colors leading-snug">${p.name}</h2>
+              <p class="text-sm text-slate-600 mt-2 leading-relaxed">${p.tagline}</p>
+            </div>
+            <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-xs font-semibold text-slate-400">5 questions • ~1 min</span>
+              <span class="px-3.5 py-2 rounded-xl bg-slate-900 group-hover:bg-emerald-600 text-white font-bold text-xs transition-all">
+                ${hasScore ? 'Review Results →' : 'Start Review →'}
+              </span>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // -------------------- ASSESSMENT FLOW --------------------
+    function startPathway(id) {
+      activePathwayId = id;
+      const p = PATHWAYS[id];
+      const saved = appState.answers[id];
+      workingAnswers = Array.isArray(saved) && saved.length === 5 ? [...saved] : [null, null, null, null, null];
+
+      const iconEl = document.getElementById('assess-icon');
+      iconEl.className = `w-12 h-12 rounded-2xl ${p.iconBg} border flex items-center justify-center shrink-0`;
+      iconEl.innerHTML = p.icon;
+      document.getElementById('assess-kicker').textContent = `${p.badge} • 5 Questions`;
+      document.getElementById('assess-title').textContent = p.name;
+
+      document.getElementById('assess-questions-panel').classList.remove('hidden');
+      document.getElementById('assess-result-panel').classList.add('hidden');
+
+      renderAssessmentQuestions();
+      openView('assessment');
+    }
+
+    function renderAssessmentQuestions() {
+      const p = PATHWAYS[activePathwayId];
+      const answered = workingAnswers.filter(v => v !== null).length;
+      document.getElementById('assess-step-pill').textContent = `${answered} / 5 Answered`;
+      document.getElementById('assess-progress-bar').style.width = `${(answered / 5) * 100}%`;
+      document.getElementById('assess-submit-btn').disabled = answered < 5;
+
+      document.getElementById('assess-questions-list').innerHTML = p.questions.map((item, idx) => {
+        const val = workingAnswers[idx];
+        return `
+          <div class="p-4 sm:p-5 rounded-2xl border transition-all ${val !== null ? 'bg-white border-slate-300' : 'bg-slate-50 border-slate-200'}">
+            <div class="text-sm sm:text-base font-semibold text-slate-900 mb-3">
+              <span class="text-slate-400 font-bold mr-1.5">${idx + 1}.</span>${item.q}
+            </div>
+            <div class="grid grid-cols-3 gap-2">
+              <button onclick="setAnswer(${idx}, 2)" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border transition-all ${val === 2 ? 'bg-emerald-600 text-white border-emerald-600 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:border-slate-400'}">
+                ✓ Yes
+              </button>
+              <button onclick="setAnswer(${idx}, 1)" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border transition-all ${val === 1 ? 'bg-amber-500 text-white border-amber-500 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:border-slate-400'}">
+                ◐ Partly
+              </button>
+              <button onclick="setAnswer(${idx}, 0)" class="py-2.5 px-3 rounded-xl text-xs sm:text-sm font-bold border transition-all ${val === 0 ? 'bg-rose-600 text-white border-rose-600 shadow-sm' : 'bg-white text-slate-700 border-slate-200 hover:border-slate-400'}">
+                ✕ Not Yet
+              </button>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function setAnswer(idx, val) {
+      workingAnswers[idx] = val;
+      renderAssessmentQuestions();
+    }
+
+    function clearAssessmentAnswers() {
+      workingAnswers = [null, null, null, null, null];
+      renderAssessmentQuestions();
+    }
+
+    function editAssessmentAnswers() {
+      document.getElementById('assess-result-panel').classList.add('hidden');
+      document.getElementById('assess-questions-panel').classList.remove('hidden');
+      renderAssessmentQuestions();
+    }
+
+    function submitAssessment() {
+      if (workingAnswers.some(v => v === null)) return;
+
+      const p = PATHWAYS[activePathwayId];
+      const total = workingAnswers.reduce((sum, v) => sum + v, 0);
+      const score = Math.round((total / 10) * 100);
+
+      appState.scores[activePathwayId] = score;
+      appState.answers[activePathwayId] = [...workingAnswers];
+      saveState();
+
+      // Identify top priority (first 0, else first 1, else allGood)
+      let topIdx = workingAnswers.findIndex(v => v === 0);
+      if (topIdx === -1) topIdx = workingAnswers.findIndex(v => v === 1);
+      const isAllGood = topIdx === -1;
+      const focus = isAllGood ? p.allGood : p.questions[topIdx];
+
+      latestResult = {
+        pathwayId: activePathwayId,
+        pathwayName: p.name,
+        contactTopic: p.contactTopic,
+        score,
+        insightTitle: focus.insightTitle,
+        recTitle: focus.recTitle
+      };
+
+      // Populate Score Banner
+      document.getElementById('res-score-num').textContent = `${score}%`;
+      const bandEl = document.getElementById('res-score-band');
+      const noteEl = document.getElementById('res-score-note');
+      if (score >= 80) {
+        bandEl.textContent = 'Strong Posture';
+        bandEl.className = 'px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold';
+        noteEl.textContent = 'Solid fundamentals in place. Focus on optimization, documentation, and proactive monitoring.';
+      } else if (score >= 50) {
+        bandEl.textContent = 'Moderate Exposure';
+        bandEl.className = 'px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold';
+        noteEl.textContent = 'Good foundation with specific gaps that can be closed quickly with targeted technical support.';
+      } else {
+        bandEl.textContent = 'Priority Attention Needed';
+        bandEl.className = 'px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-300 text-xs font-bold';
+        noteEl.textContent = 'Several high-impact vulnerabilities detected. A brief technical consultation can help prioritize fixes.';
+      }
+
+      // Populate Insight & First Step
+      const labelEl = document.getElementById('res-insight-label');
+      labelEl.textContent = isAllGood ? 'Strategic Opportunity' : 'Key Priority Identified';
+      labelEl.className = isAllGood
+        ? 'text-[11px] font-extrabold uppercase tracking-wider text-sky-700'
+        : 'text-[11px] font-extrabold uppercase tracking-wider text-rose-700';
+
+      document.getElementById('res-insight-title').textContent = focus.insightTitle;
+      document.getElementById('res-insight-desc').textContent = focus.insightDesc;
+      document.getElementById('res-rec-title').textContent = focus.recTitle;
+      document.getElementById('res-rec-desc').textContent = focus.recDesc;
+
+      // Populate TriSector Deeper Assistance Card
+      document.getElementById('res-division-tag').textContent = p.division;
+      document.getElementById('res-help-headline').textContent = p.helpHeadline;
+      document.getElementById('res-help-bullets').innerHTML = p.helpBullets
+        .map(b => `<li>${b}</li>`)
+        .join('');
+
+      document.getElementById('assess-questions-panel').classList.add('hidden');
+      document.getElementById('assess-result-panel').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function copyExecutiveSummary() {
+      if (!latestResult) return;
+      const summary = [
+        `TriSector Technology LLC — ${latestResult.pathwayName}`,
+        `Readiness Score: ${latestResult.score}%`,
+        `Key Priority: ${latestResult.insightTitle}`,
+        `Recommended First Step: ${latestResult.recTitle}`
+      ].join('\n');
+      copyTextFallback(summary, 'Executive summary copied to clipboard.');
+    }
+
+    // -------------------- CONSULTATION / CONTACT FLOW --------------------
+    function openConsultation(prefillTopic = '') {
+      document.getElementById('consultation-form').classList.remove('hidden');
+      document.getElementById('consultation-success').classList.add('hidden');
+
+      if (prefillTopic) {
+        const select = document.getElementById('c-topic');
+        const match = Array.from(select.options).find(o => o.value.toLowerCase().includes(prefillTopic.toLowerCase().split(' ')[0]));
+        if (match) select.value = match.value;
+      }
+
+      renderAttachedContext();
+      openView('contact');
+    }
+
+    function consultWithResults() {
+      if (!latestResult) {
+        openConsultation();
+        return;
+      }
+      attachedConsultationContext = { ...latestResult };
+      document.getElementById('c-topic').value = latestResult.contactTopic;
+      const notesEl = document.getElementById('c-notes');
+      if (!notesEl.value.trim()) {
+        notesEl.value = `I just completed the ${latestResult.pathwayName} (${latestResult.score}%) and would like to discuss addressing: ${latestResult.insightTitle}.`;
+      }
+      openConsultation();
+    }
+
+    function renderAttachedContext() {
+      const box = document.getElementById('attached-context-box');
+      if (!attachedConsultationContext) {
+        box.classList.add('hidden');
+        return;
+      }
+      box.classList.remove('hidden');
+      document.getElementById('attached-context-text').textContent =
+        `${attachedConsultationContext.pathwayName} (${attachedConsultationContext.score}%) • Priority: ${attachedConsultationContext.insightTitle}`;
+    }
+
+    function clearAttachedContext() {
+      attachedConsultationContext = null;
+      renderAttachedContext();
+    }
+
+    function submitConsultation(event) {
+      event.preventDefault();
+      const name = document.getElementById('c-name').value.trim();
+      const org = document.getElementById('c-org').value.trim();
+      const email = document.getElementById('c-email').value.trim();
+      const phone = document.getElementById('c-phone').value.trim();
+      const topic = document.getElementById('c-topic').value;
+      const notes = document.getElementById('c-notes').value.trim();
+
+      const lines = [
+        `TriSector Technology LLC — Consultation Request`,
+        `Name: ${name}`,
+        `Organization: ${org}`,
+        `Email: ${email}`,
+        phone ? `Phone: ${phone}` : null,
+        `Focus Area: ${topic}`,
+        attachedConsultationContext ? `Assessment Context: ${attachedConsultationContext.pathwayName} (${attachedConsultationContext.score}%) — ${attachedConsultationContext.insightTitle}` : null,
+        `Details: ${notes}`
+      ].filter(Boolean);
+
+      lastSubmittedBrief = lines.join('\n');
+
+      document.getElementById('consultation-form').classList.add('hidden');
+      document.getElementById('attached-context-box').classList.add('hidden');
+      document.getElementById('consultation-success').classList.remove('hidden');
+      document.getElementById('consultation-success-msg').textContent =
+        `Thank you, ${name}. Your consultation request for ${org} (${topic}) is ready. TriSector Technology LLC will follow up at ${email}.`;
+
+      showToast('Consultation request ready!');
+    }
+
+    function copyInquiryBrief() {
+      if (!lastSubmittedBrief) return;
+      copyTextFallback(lastSubmittedBrief, 'Consultation brief copied!');
+    }
+
+    function resetConsultationForm() {
+      document.getElementById('consultation-form').reset();
+      attachedConsultationContext = null;
+      openView('home');
+    }
+
+    // -------------------- INITIALIZE --------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      loadState();
+      renderHomePathways();
+    });
+  </script>
+</body>
+</html>
