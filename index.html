@@ -1,0 +1,2129 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TriSector Toolkit — Free Practical Tools for Business, Property &amp; Funding</title>
+  <!-- Favicon & App Icon -->
+  <link rel="icon" href="./logo.png" type="image/png" />
+  <link rel="apple-touch-icon" href="./logo.png" />
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif']
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .subtle-dots {
+      background-image: radial-gradient(rgba(15, 23, 42, 0.055) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+    @media print {
+      body * { visibility: hidden; }
+      #incident-printable, #incident-printable * { visibility: visible; }
+      #incident-printable {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+        background: white !important;
+        color: black !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen bg-slate-50 text-slate-900 antialiased flex flex-col">
+
+  <!-- ==================== TOAST NOTIFICATION CONTAINER ==================== -->
+  <div id="toast-container" class="fixed bottom-4 right-4 z-50 flex flex-col gap-2 max-w-sm w-full px-4 sm:px-0 pointer-events-none"></div>
+
+  <!-- ==================== TOP NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <button onclick="openMainView('home')" class="flex items-center gap-3 text-left group">
+        <div class="w-10 h-10 rounded-xl bg-slate-50 border border-slate-200 p-1 flex items-center justify-center overflow-hidden shrink-0">
+          <img src="./logo.png" alt="TriSector Toolkit" class="w-full h-full object-contain" onerror="if(!this.dataset.triedJpg){this.dataset.triedJpg='1'; this.src='./logo.jpg';} else {this.style.display='none'; this.nextElementSibling.classList.remove('hidden');}" />
+          <svg class="hidden w-6 h-6 text-emerald-600" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+            <polygon points="12 2 22 20 2 20"></polygon>
+            <line x1="12" y1="2" x2="12" y2="20"></line>
+          </svg>
+        </div>
+        <div>
+          <span class="font-extrabold text-slate-900 text-sm sm:text-base tracking-tight block leading-tight group-hover:text-emerald-700 transition-colors">TriSector Toolkit</span>
+          <span class="text-[11px] text-slate-500 hidden sm:block leading-tight">Free Practical Tools • Saved Privately in Your Browser</span>
+        </div>
+      </button>
+
+      <!-- Desktop Primary Nav -->
+      <nav class="hidden md:flex items-center gap-1" aria-label="Main Navigation">
+        <button id="nav-home" onclick="openMainView('home')" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold bg-slate-900 text-white transition-all">🏠 Home</button>
+        <button id="nav-tools" onclick="openMainView('tools')" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-all">🛠 Tools</button>
+        <button id="nav-resources" onclick="openMainView('resources')" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-all">📚 Resources</button>
+        <button id="nav-progress" onclick="openMainView('progress')" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-all">📈 My Progress</button>
+        <button id="nav-support" onclick="openMainView('support')" class="nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold text-emerald-700 hover:bg-emerald-50 transition-all">❤️ Support</button>
+      </nav>
+
+      <!-- Mobile Quick Progress / Support Badge -->
+      <div class="flex md:hidden items-center gap-1.5">
+        <button onclick="openMainView('progress')" class="px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">📈 Progress</button>
+        <button onclick="openMainView('support')" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold">❤️ Support</button>
+      </div>
+    </div>
+
+    <!-- Mobile Secondary Nav Strip -->
+    <div class="md:hidden border-t border-slate-100 bg-white px-3 py-2 flex items-center justify-between gap-1 overflow-x-auto">
+      <button id="mnav-home" onclick="openMainView('home')" class="mnav-btn flex-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white whitespace-nowrap">🏠 Home</button>
+      <button id="mnav-tools" onclick="openMainView('tools')" class="mnav-btn flex-1 px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 bg-slate-50 whitespace-nowrap">🛠 Tools</button>
+      <button id="mnav-resources" onclick="openMainView('resources')" class="mnav-btn flex-1 px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 bg-slate-50 whitespace-nowrap">📚 Resources</button>
+      <button id="mnav-progress" onclick="openMainView('progress')" class="mnav-btn flex-1 px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 bg-slate-50 whitespace-nowrap">📈 Progress</button>
+    </div>
+  </header>
+
+  <!-- ==================== MAIN CONTENT CONTAINER ==================== -->
+  <main class="flex-1 w-full">
+
+    <!-- ================================================================== -->
+    <!-- VIEW 1: HOME ("What are you trying to do?")                        -->
+    <!-- ================================================================== -->
+    <div id="view-home" class="main-view">
+      <!-- Hero Section -->
+      <section class="subtle-dots bg-gradient-to-b from-white via-slate-50 to-slate-50 border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+          <div class="max-w-3xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-bold mb-4">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              100% Free • No Login Required • Saved Locally on Your Device
+            </div>
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight mb-4">
+              Free practical tools to improve your business, property, or organization.
+            </h1>
+            <p class="text-base sm:text-lg text-slate-600 leading-relaxed mb-6">
+              Built for landowners, small farms, local businesses, nonprofits, and rural communities—bringing together cybersecurity, land &amp; environmental research, grants, and everyday organization in one simple toolkit.
+            </p>
+            <div class="flex flex-wrap gap-2 text-xs font-semibold text-slate-700">
+              <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 shadow-sm">🔐 Cybersecurity</span>
+              <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 shadow-sm">🌱 Land &amp; Environmental Research</span>
+              <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 shadow-sm">💰 Grants &amp; Funding</span>
+              <span class="px-3 py-1.5 rounded-lg bg-white border border-slate-200 shadow-sm">📋 Business Operations</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Goal Launcher: "What are you trying to do?" -->
+      <section class="max-w-6xl mx-auto px-4 sm:px-6 py-10 sm:py-12">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Start With Your Goal</span>
+            <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">What are you trying to do?</h2>
+          </div>
+          <button onclick="openMainView('progress')" class="text-xs sm:text-sm font-bold text-slate-700 hover:text-emerald-700 underline underline-offset-4">
+            View My Saved Progress →
+          </button>
+        </div>
+
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
+          <!-- Goal 1 -->
+          <div class="rounded-2xl bg-white border border-slate-200 hover:border-slate-400 shadow-sm hover:shadow-md transition-all p-6 flex flex-col justify-between gap-5">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-700 flex items-center justify-center text-2xl mb-4">🔐</div>
+              <h3 class="text-lg font-extrabold text-slate-900">Protect My Business</h3>
+              <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">Cybersecurity checkups, backup templates, and a 1-page incident plan.</p>
+            </div>
+            <button onclick="goToTool('cyber')" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition-all">
+              Open →
+            </button>
+          </div>
+
+          <!-- Goal 2 -->
+          <div class="rounded-2xl bg-white border border-slate-200 hover:border-emerald-400 shadow-sm hover:shadow-md transition-all p-6 flex flex-col justify-between gap-5">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-700 flex items-center justify-center text-2xl mb-4">🌱</div>
+              <h3 class="text-lg font-extrabold text-slate-900">Improve My Property</h3>
+              <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">Flood, soil, watershed, and County GIS resources plus an environmental risk check.</p>
+            </div>
+            <button onclick="goToTool('property')" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition-all">
+              Open →
+            </button>
+          </div>
+
+          <!-- Goal 3 -->
+          <div class="rounded-2xl bg-white border border-slate-200 hover:border-amber-400 shadow-sm hover:shadow-md transition-all p-6 flex flex-col justify-between gap-5">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-amber-50 text-amber-700 flex items-center justify-center text-2xl mb-4">💰</div>
+              <h3 class="text-lg font-extrabold text-slate-900">Find Funding</h3>
+              <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">Grant readiness checklist, registration prep, and a free grant tracking sheet.</p>
+            </div>
+            <button onclick="goToTool('grant')" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition-all">
+              Open →
+            </button>
+          </div>
+
+          <!-- Goal 4 -->
+          <div class="rounded-2xl bg-white border border-slate-200 hover:border-sky-400 shadow-sm hover:shadow-md transition-all p-6 flex flex-col justify-between gap-5">
+            <div>
+              <div class="w-12 h-12 rounded-2xl bg-sky-50 text-sky-700 flex items-center justify-center text-2xl mb-4">📋</div>
+              <h3 class="text-lg font-extrabold text-slate-900">Get Organized</h3>
+              <p class="text-sm text-slate-600 mt-1.5 leading-relaxed">Downloadable spreadsheets, checklists, document organizer, and business health check.</p>
+            </div>
+            <button onclick="openMainView('resources')" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-sm transition-all">
+              Open →
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Seasonal Preparedness Section (Reason to Revisit Every Quarter) -->
+      <section class="max-w-6xl mx-auto px-4 sm:px-6 pb-12">
+        <div class="rounded-3xl bg-white border border-slate-200 shadow-sm p-6 sm:p-8">
+          <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-sky-700">Seasonal Preparedness</span>
+              <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Right Now on Your Checklist</h2>
+              <p class="text-sm text-slate-600 mt-1">Come back each season for a fresh, practical checklist tailored to rural properties, farms, and small organizations.</p>
+            </div>
+            <button onclick="downloadTemplate('seasonal')" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition-all">
+              ⬇ Download Seasonal Checklist (.txt)
+            </button>
+          </div>
+
+          <!-- Season Tabs -->
+          <div class="flex flex-wrap gap-2 mb-6" id="season-tabs">
+            <button onclick="selectSeason('winter')" id="stab-winter" class="stab px-3.5 py-2 rounded-xl text-xs font-bold bg-sky-600 text-white">❄️ Winter Preparedness</button>
+            <button onclick="selectSeason('spring')" id="stab-spring" class="stab px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">🌧️ Spring Flood Readiness</button>
+            <button onclick="selectSeason('summer')" id="stab-summer" class="stab px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">☀️ Summer Water Management</button>
+            <button onclick="selectSeason('fall')" id="stab-fall" class="stab px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200">🍂 Fall Documentation Review</button>
+          </div>
+
+          <div class="grid lg:grid-cols-12 gap-6 items-start">
+            <div class="lg:col-span-8 space-y-2.5" id="seasonal-checklist-container"></div>
+            <div class="lg:col-span-4 rounded-2xl bg-slate-900 text-white p-5 space-y-3">
+              <div class="text-xs font-bold uppercase tracking-wider text-emerald-400" id="season-tip-label">Seasonal Focus</div>
+              <h3 class="text-base font-extrabold" id="season-tip-title"></h3>
+              <p class="text-xs text-slate-300 leading-relaxed" id="season-tip-desc"></p>
+              <div class="pt-2 border-t border-slate-800 flex items-center justify-between text-xs">
+                <span class="text-slate-400">Season Progress</span>
+                <span id="season-progress-pill" class="font-bold text-emerald-400">0 / 5 Done</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Mini Progress Banner on Home -->
+      <section class="max-w-6xl mx-auto px-4 sm:px-6 pb-14">
+        <div class="rounded-2xl bg-slate-900 text-white p-6 sm:p-7 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div>
+            <div class="text-xs font-bold uppercase tracking-wider text-emerald-400">Your Private Local Progress</div>
+            <div id="home-progress-summary" class="text-lg font-extrabold mt-1">Track your scores and watch your readiness grow over time.</div>
+            <p class="text-xs text-slate-400 mt-1">Everything stays on your device—no accounts, no spam, no tracking.</p>
+          </div>
+          <button onclick="openMainView('progress')" class="px-5 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm shrink-0 transition-all">
+            Open My Progress →
+          </button>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- VIEW 2: TOOLS (ALL 5 FOUNDATION TOOLS + 1 NEXT STEP EACH)          -->
+    <!-- ================================================================== -->
+    <div id="view-tools" class="main-view hidden max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+      <!-- Tool Sub-Navigation -->
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Practical Toolkit</span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-0.5">Interactive Tools</h1>
+        </div>
+        <div class="flex flex-wrap gap-2" role="tablist">
+          <button id="ttab-cyber" onclick="selectToolTab('cyber')" class="ttab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-white">🔐 Cyber Checkup</button>
+          <button id="ttab-property" onclick="selectToolTab('property')" class="ttab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">🌱 Property Insights</button>
+          <button id="ttab-grant" onclick="selectToolTab('grant')" class="ttab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">💰 Grant Readiness</button>
+          <button id="ttab-health" onclick="selectToolTab('health')" class="ttab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100">📋 Business Health Check</button>
+        </div>
+      </div>
+
+      <!-- ==================== TOOL A: CYBER CHECKUP ==================== -->
+      <section id="tpanel-cyber" class="tpanel rounded-2xl bg-white border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-indigo-700">10-Point Security Checkup</span>
+            <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Cyber Checkup</h2>
+            <p class="text-sm text-slate-600 mt-1">Check off the protections you already use. We’ll give you a score and the single best step to take next.</p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="saveProgressSnapshot('Cyber Checkup')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs">Save to My Progress</button>
+            <button onclick="resetCyber()" class="px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-100 text-xs font-semibold text-slate-600">Reset</button>
+          </div>
+        </div>
+
+        <div id="cyber-questions" class="space-y-2.5"></div>
+
+        <div class="grid lg:grid-cols-12 gap-6 items-stretch">
+          <!-- Score Card -->
+          <div class="lg:col-span-5 rounded-2xl bg-slate-900 text-white p-6 flex flex-col justify-between gap-4">
+            <div>
+              <div class="text-xs uppercase tracking-wider text-indigo-300 font-bold">Cyber Checkup Score</div>
+              <div class="flex items-baseline gap-3 mt-2">
+                <span id="cyber-score-num" class="text-4xl font-extrabold">0/10</span>
+                <span id="cyber-grade-badge" class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 text-xs font-bold">Not Scored</span>
+              </div>
+              <p id="cyber-status-desc" class="text-xs text-slate-300 mt-3 leading-relaxed"></p>
+            </div>
+            <button onclick="copyCyberReport()" class="w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs transition-all">
+              Copy My Cyber Checklist
+            </button>
+          </div>
+
+          <!-- SINGLE RECOMMENDED NEXT STEP -->
+          <div class="lg:col-span-7 rounded-2xl bg-indigo-50 border-2 border-indigo-200 p-6 flex flex-col justify-between gap-4">
+            <div>
+              <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-indigo-600 text-white text-[11px] font-extrabold uppercase tracking-wider">
+                ⚡ Recommended Next Step
+              </span>
+              <h3 id="cyber-next-title" class="text-lg font-extrabold text-slate-900 mt-3">Turn on MFA for email and banking</h3>
+              <p id="cyber-next-desc" class="text-sm text-slate-700 mt-1.5 leading-relaxed"></p>
+            </div>
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button id="cyber-next-btn" onclick="runCyberNextAction()" class="px-5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition-all">
+                Open Resource →
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TOOL B: PROPERTY INSIGHTS (TOOLKIT + ENV RISK) ==================== -->
+      <section id="tpanel-property" class="tpanel hidden space-y-6">
+        <!-- Part 1: County & State Property Research Toolkit -->
+        <div class="rounded-2xl bg-white border border-slate-200 shadow-sm p-6 sm:p-8">
+          <div class="mb-6">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Land &amp; Rural Property Toolkit</span>
+            <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Property Insights &amp; Local Maps</h2>
+            <p class="text-sm text-slate-600 mt-1">Enter your County and State to build a bookmarkable set of FEMA flood, USDA soil, County GIS, and watershed links.</p>
+          </div>
+
+          <!-- Input Bar -->
+          <div class="rounded-2xl bg-slate-900 text-white p-5 mb-6">
+            <div class="grid sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
+              <div class="lg:col-span-3">
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">Property Name</label>
+                <input id="prop-label" type="text" placeholder="e.g., Home Parcel / North Farm" class="w-full px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-emerald-400" />
+              </div>
+              <div class="lg:col-span-3">
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">County *</label>
+                <input id="prop-county" type="text" placeholder="e.g., Butler" class="w-full px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-emerald-400" />
+              </div>
+              <div class="lg:col-span-2">
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">State *</label>
+                <input id="prop-state" type="text" placeholder="e.g., Ohio" class="w-full px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-emerald-400" />
+              </div>
+              <div class="lg:col-span-2">
+                <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-300 mb-1">ZIP (Optional)</label>
+                <input id="prop-zip" type="text" maxlength="10" placeholder="e.g., 45013" class="w-full px-3 py-2.5 rounded-xl bg-slate-800 border border-slate-700 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-emerald-400" />
+              </div>
+              <div class="lg:col-span-2">
+                <button onclick="saveAndGeneratePropertyLinks()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition-all">
+                  Save &amp; Build →
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div id="property-results-banner" class="hidden mb-4 px-4 py-3 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 text-xs sm:text-sm font-semibold flex flex-wrap items-center justify-between gap-2">
+            <span id="property-results-title"></span>
+            <button onclick="downloadPropertyBrief()" class="px-3 py-1.5 rounded-lg bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs">
+              ⬇ Download Property Brief (.txt)
+            </button>
+          </div>
+
+          <div id="property-links-grid" class="grid md:grid-cols-2 lg:grid-cols-3 gap-4 mb-6"></div>
+
+          <!-- Property Checklist + Notes -->
+          <div class="grid lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 rounded-2xl border border-emerald-200 bg-emerald-50/50 p-5">
+              <div class="flex items-center justify-between gap-2 mb-3">
+                <h3 class="font-bold text-slate-900 text-sm">Property Research Checklist</h3>
+                <span id="rural-check-count" class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-800 font-bold text-xs">0 / 6 Done</span>
+              </div>
+              <div id="rural-checklist" class="space-y-2"></div>
+            </div>
+            <div class="lg:col-span-5 rounded-2xl border border-slate-200 bg-slate-50 p-5 flex flex-col">
+              <h3 class="font-bold text-slate-900 text-sm mb-1">Saved Property Notes</h3>
+              <p class="text-xs text-slate-600 mb-2">Parcel ID, FEMA flood zone, soil types, or well test dates.</p>
+              <textarea id="prop-notes" oninput="savePropertyNotes()" rows="6" placeholder="Parcel ID: ...&#10;FEMA Flood Zone: ...&#10;Soil Type: ...&#10;Last Well Test: ..." class="flex-1 w-full p-3 rounded-xl border border-slate-300 bg-white text-xs sm:text-sm focus:outline-none focus:border-slate-900"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Part 2: Environmental Risk Tool -->
+        <div class="rounded-2xl bg-white border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+          <div class="flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Site &amp; Environmental Risk Tool</span>
+              <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Environmental Risk Calculator</h2>
+              <p class="text-sm text-slate-600 mt-1">Estimate water, flood, soil, and storage risks on your property—and get one clear next step.</p>
+            </div>
+            <button onclick="saveProgressSnapshot('Environmental Risk')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs">Save to My Progress</button>
+          </div>
+
+          <div class="grid lg:grid-cols-12 gap-6">
+            <div class="lg:col-span-7 space-y-3.5">
+              <div>
+                <label class="block text-xs font-bold text-slate-800 mb-1">1. Flooding or Standing Water History</label>
+                <select id="env-flood" onchange="calculateEnvRisk()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm">
+                  <option value="0">Never floods; high ground with good drainage</option>
+                  <option value="12">Occasional yard/field ponding after heavy storms</option>
+                  <option value="25">Near a creek/floodplain or history of water intrusion</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-800 mb-1">2. Drinking Water Source &amp; Testing</label>
+                <select id="env-water" onchange="calculateEnvRisk()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm">
+                  <option value="0">Municipal water or private well tested in the last 12 months</option>
+                  <option value="10">Private well tested 2–4 years ago</option>
+                  <option value="20">Private well or spring not tested in 5+ years (or never)</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-800 mb-1">3. Fuel, Chemical, or Fertilizer Storage On-Site</label>
+                <select id="env-chem" onchange="calculateEnvRisk()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm">
+                  <option value="0">None, or stored in secondary containment with spill kit</option>
+                  <option value="10">Small household/shop quantities without containment</option>
+                  <option value="20">Bulk tanks, pesticides, or drums stored outdoors / uncontained</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-800 mb-1">4. Soil Erosion &amp; Runoff Slope</label>
+                <select id="env-soil" onchange="calculateEnvRisk()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm">
+                  <option value="0">Flat or well-vegetated with buffer strips</option>
+                  <option value="8">Moderate slope with occasional bare soil or ruts</option>
+                  <option value="18">Steep bare slopes draining toward ditches, ponds, or streams</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-800 mb-1">5. Nearby Industrial, Highway, or Heavy Runoff</label>
+                <select id="env-nearby" onchange="calculateEnvRisk()" class="w-full px-3 py-2.5 rounded-xl border border-slate-300 bg-white text-sm">
+                  <option value="0">Low nearby exposure</option>
+                  <option value="8">Moderate proximity (within 1 mile of highway or heavy spraying)</option>
+                  <option value="17">Adjacent to industrial site, rail line, or uphill runoff</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 flex flex-col gap-4">
+              <!-- Score Box -->
+              <div class="rounded-2xl bg-slate-900 text-white p-6">
+                <div class="flex items-center gap-2">
+                  <span class="text-xs uppercase tracking-wider text-amber-300 font-bold">Risk Level</span>
+                  <span id="env-level-badge" class="ml-auto px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold">Low</span>
+                </div>
+                <div class="flex items-baseline gap-2 mt-2">
+                  <span id="env-score-num" class="text-4xl font-extrabold">0</span>
+                  <span class="text-xs text-slate-400">/ 100</span>
+                </div>
+                <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden mt-3">
+                  <div id="env-score-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 4%"></div>
+                </div>
+                <p id="env-summary-text" class="text-xs text-slate-300 mt-3 leading-relaxed"></p>
+              </div>
+
+              <!-- SINGLE RECOMMENDED NEXT STEP -->
+              <div class="rounded-2xl bg-emerald-50 border-2 border-emerald-200 p-5 flex-1 flex flex-col justify-between gap-3">
+                <div>
+                  <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-700 text-white text-[10px] font-extrabold uppercase tracking-wider">
+                    ⚡ Recommended Next Step
+                  </span>
+                  <h3 id="env-next-title" class="text-base font-extrabold text-slate-900 mt-2.5"></h3>
+                  <p id="env-next-desc" class="text-xs text-slate-700 mt-1 leading-relaxed"></p>
+                </div>
+                <a id="env-next-link" href="https://msc.fema.gov/portal/home" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition-all">
+                  Open Resource ↗
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TOOL C: GRANT READINESS ==================== -->
+      <section id="tpanel-grant" class="tpanel hidden rounded-2xl bg-white border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Nonprofits, Farms &amp; Local Organizations</span>
+            <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Grant Readiness Checker</h2>
+            <p class="text-sm text-slate-600 mt-1">Make sure your registrations and paperwork are ready before spending weeks on a grant application.</p>
+          </div>
+          <div class="flex gap-2">
+            <button onclick="saveProgressSnapshot('Grant Readiness')" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs">Save to My Progress</button>
+            <button onclick="resetGrant()" class="px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-100 text-xs font-semibold text-slate-600">Reset</button>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 space-y-2" id="grant-checklist"></div>
+          <div class="lg:col-span-5 space-y-4">
+            <div class="rounded-2xl bg-slate-900 text-white p-6">
+              <div class="text-xs uppercase tracking-wider text-emerald-300 font-bold">Grant Readiness Score</div>
+              <div class="flex items-baseline gap-3 mt-2">
+                <span id="grant-score-num" class="text-4xl font-extrabold">0%</span>
+                <span id="grant-status-badge" class="px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-300 text-xs font-bold">Foundation Needed</span>
+              </div>
+              <p id="grant-status-text" class="text-xs text-slate-300 mt-3 leading-relaxed"></p>
+              <button onclick="copyGrantReport()" class="mt-4 w-full py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-bold text-xs">
+                Copy Missing Items List
+              </button>
+            </div>
+
+            <!-- SINGLE RECOMMENDED NEXT STEP -->
+            <div class="rounded-2xl bg-amber-50 border-2 border-amber-200 p-5 space-y-3">
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-amber-600 text-white text-[10px] font-extrabold uppercase tracking-wider">
+                ⚡ Recommended Next Step
+              </span>
+              <h3 id="grant-next-title" class="text-base font-extrabold text-slate-900"></h3>
+              <p id="grant-next-desc" class="text-xs text-slate-700 leading-relaxed"></p>
+              <button id="grant-next-btn" onclick="runGrantNextAction()" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition-all">
+                Download Grant Tracker (.csv) →
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ==================== TOOL D: BUSINESS HEALTH CHECK (20-Q READINESS) ==================== -->
+      <section id="tpanel-health" class="tpanel hidden rounded-2xl bg-white border border-slate-200 shadow-sm p-6 sm:p-8 space-y-6">
+        <div class="flex flex-wrap items-start justify-between gap-4">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-sky-700">20-Question Readiness Assessment</span>
+            <h2 class="text-2xl font-extrabold text-slate-900 mt-1">Business &amp; Organization Health Check</h2>
+            <p class="text-sm text-slate-600 mt-1">Answer across Technology, Records, Site Risk, and Continuity. Every gap feeds straight into your Action Plan and My Progress history.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <span id="readiness-progress-text" class="px-3 py-1.5 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">0 / 20</span>
+            <button onclick="saveProgressSnapshot('Business Health Check')" class="px-3.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs">Save Check-In</button>
+            <button onclick="resetReadiness()" class="px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-xs font-semibold text-slate-600">Reset</button>
+          </div>
+        </div>
+
+        <div class="w-full h-2 bg-slate-100 rounded-full overflow-hidden">
+          <div id="readiness-progress-bar" class="h-full bg-emerald-500 transition-all duration-300" style="width: 0%"></div>
+        </div>
+
+        <div id="readiness-questions" class="space-y-6"></div>
+
+        <!-- Results + Single Next Step -->
+        <div class="grid lg:grid-cols-12 gap-6">
+          <div class="lg:col-span-7 rounded-2xl bg-slate-900 text-white p-6 space-y-4">
+            <div class="flex flex-wrap items-baseline justify-between gap-2">
+              <div>
+                <div class="text-xs font-bold uppercase tracking-wider text-sky-300">Overall Readiness Score</div>
+                <div class="flex items-baseline gap-2.5 mt-1">
+                  <span id="readiness-score-num" class="text-4xl font-extrabold">0%</span>
+                  <span id="readiness-tier-badge" class="px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 text-xs font-bold">Answer to Score</span>
+                </div>
+              </div>
+              <button onclick="saveProgressSnapshot('Business Health Check')" class="px-4 py-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs">
+                📈 Save Check-In Score
+              </button>
+            </div>
+            <p id="readiness-summary-text" class="text-xs text-slate-300"></p>
+            <div class="space-y-2.5 pt-2" id="readiness-pillar-bars"></div>
+          </div>
+
+          <!-- SINGLE RECOMMENDED NEXT STEP -->
+          <div class="lg:col-span-5 rounded-2xl bg-sky-50 border-2 border-sky-200 p-6 flex flex-col justify-between gap-4">
+            <div>
+              <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-sky-700 text-white text-[10px] font-extrabold uppercase tracking-wider">
+                ⚡ Recommended Next Step
+              </span>
+              <h3 id="health-next-title" class="text-lg font-extrabold text-slate-900 mt-3">Answer a few questions to unlock your top priority</h3>
+              <p id="health-next-desc" class="text-xs text-slate-700 mt-1.5 leading-relaxed">We’ll pick the single highest-impact action and add your full 4-week roadmap to My Progress.</p>
+            </div>
+            <button onclick="openMainView('progress')" class="w-full py-2.5 px-4 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs transition-all">
+              Open My Action Plan &amp; Progress →
+            </button>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- VIEW 3: RESOURCE LIBRARY (DOWNLOADABLES, INCIDENT BUILDER, DOCS)   -->
+    <!-- ================================================================== -->
+    <div id="view-resources" class="main-view hidden max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-8">
+      <!-- Downloadables Grid -->
+      <section class="rounded-2xl bg-white border border-slate-200 shadow-sm p-6 sm:p-8">
+        <div class="mb-6">
+          <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Resource Library</span>
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Free Templates, Checklists &amp; Downloads</h1>
+          <p class="text-sm text-slate-600 mt-1">Ready-to-use spreadsheets (Excel / Google Sheets) and checklists you can download and put to work immediately.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
+          <!-- 1. Equipment Inventory -->
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 flex flex-col justify-between gap-4">
+            <div>
+              <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">SPREADSHEET (.CSV)</span>
+              <h3 class="font-bold text-slate-900 text-base mt-2">Equipment Inventory Template</h3>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">Log serial numbers, replacement values, locations, and maintenance dates for computers, farm gear, or tools.</p>
+            </div>
+            <button onclick="downloadTemplate('equipment')" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs">⬇ Download (.csv)</button>
+          </div>
+
+          <!-- 2. Vendor Tracking Sheet -->
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 flex flex-col justify-between gap-4">
+            <div>
+              <span class="px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-bold">SPREADSHEET (.CSV)</span>
+              <h3 class="font-bold text-slate-900 text-base mt-2">Vendor Tracking Sheet</h3>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">Keep utilities, insurance agents, banks, IT support, and key suppliers with 24/7 emergency lines in one place.</p>
+            </div>
+            <button onclick="downloadTemplate('vendor')" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs">⬇ Download (.csv)</button>
+          </div>
+
+          <!-- 3. Incident Response Template -->
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 flex flex-col justify-between gap-4">
+            <div>
+              <span class="px-2 py-0.5 rounded bg-rose-100 text-rose-800 text-[10px] font-bold">TEMPLATE (.TXT)</span>
+              <h3 class="font-bold text-slate-900 text-base mt-2">Incident Response Template</h3>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">A 1-page emergency sheet for cyber incidents, power outages, or site shutoffs (or customize it live below).</p>
+            </div>
+            <button onclick="downloadIncidentPlan()" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs">⬇ Download (.txt)</button>
+          </div>
+
+          <!-- 4. Grant Application Tracker -->
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 flex flex-col justify-between gap-4">
+            <div>
+              <span class="px-2 py-0.5 rounded bg-amber-100 text-amber-800 text-[10px] font-bold">SPREADSHEET (.CSV)</span>
+              <h3 class="font-bold text-slate-900 text-base mt-2">Grant Application Tracker</h3>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">Track funders, deadlines, award amounts, match requirements, UEI/SAM status, and reporting dates.</p>
+            </div>
+            <button onclick="downloadTemplate('grant')" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs">⬇ Download (.csv)</button>
+          </div>
+
+          <!-- 5. Property Inspection Checklist -->
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 flex flex-col justify-between gap-4">
+            <div>
+              <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 text-[10px] font-bold">CHECKLIST (.TXT)</span>
+              <h3 class="font-bold text-slate-900 text-base mt-2">Property Inspection Checklist</h3>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">Walkthrough checklist for drainage, culverts, wellheads, fuel storage, erosion, and outbuilding safety.</p>
+            </div>
+            <button onclick="downloadTemplate('property_checklist')" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs">⬇ Download (.txt)</button>
+          </div>
+
+          <!-- 6. Seasonal Preparedness Checklist -->
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 flex flex-col justify-between gap-4">
+            <div>
+              <span class="px-2 py-0.5 rounded bg-indigo-100 text-indigo-800 text-[10px] font-bold">4-SEASON GUIDE (.TXT)</span>
+              <h3 class="font-bold text-slate-900 text-base mt-2">Seasonal Preparedness Checklist</h3>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">Complete year-round calendar covering Winter, Spring Floods, Summer Water, and Fall Documentation.</p>
+            </div>
+            <button onclick="downloadTemplate('seasonal')" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs">⬇ Download (.txt)</button>
+          </div>
+
+          <!-- 7. Backup Procedure Template -->
+          <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-5 flex flex-col justify-between gap-4">
+            <div>
+              <span class="px-2 py-0.5 rounded bg-sky-100 text-sky-800 text-[10px] font-bold">TEMPLATE (.TXT)</span>
+              <h3 class="font-bold text-slate-900 text-base mt-2">3-2-1 Backup Procedure</h3>
+              <p class="text-xs text-slate-600 mt-1 leading-relaxed">Map out where your critical files live, set up an offline copy, and log quarterly restore tests.</p>
+            </div>
+            <button onclick="downloadTemplate('backup')" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs">⬇ Download (.txt)</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Interactive 1-Page Incident Plan Builder -->
+      <section class="rounded-2xl bg-white border border-slate-200 shadow-sm p-6 sm:p-8">
+        <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-rose-700">Interactive Builder</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">Customize Your 1-Page Incident Plan</h2>
+            <p class="text-sm text-slate-600 mt-1">Fill in your real contacts and backup locations—saved locally and ready to print or download.</p>
+          </div>
+          <button onclick="resetIncidentForm()" class="px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-xs font-semibold text-slate-600">Clear Form</button>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-6 space-y-3.5">
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Business, Farm, Nonprofit, or Family Name</label>
+              <input id="inc-org" oninput="updateIncidentPlan()" type="text" placeholder="e.g., Oak Creek Family Farm" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-slate-900" />
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Primary Contact &amp; Phone</label>
+                <input id="inc-lead" oninput="updateIncidentPlan()" type="text" placeholder="e.g., Jordan — (555) 234-5678" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-slate-900" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Backup Contact</label>
+                <input id="inc-backup-contact" oninput="updateIncidentPlan()" type="text" placeholder="e.g., Sam — (555) 876-5432" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-slate-900" />
+              </div>
+            </div>
+            <div class="grid sm:grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">IT / Tech Support</label>
+                <input id="inc-it" oninput="updateIncidentPlan()" type="text" placeholder="Local IT / Support Phone" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-slate-900" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold text-slate-700 mb-1">Bank Fraud &amp; Insurance Lines</label>
+                <input id="inc-bank" oninput="updateIncidentPlan()" type="text" placeholder="Bank Fraud: 800-555-0199" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-slate-900" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Where Are Backups &amp; Recovery Codes Stored?</label>
+              <textarea id="inc-backups" oninput="updateIncidentPlan()" rows="2" placeholder="Cloud backup + unplugged external SSD in fireproof safe." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-slate-900"></textarea>
+            </div>
+            <div>
+              <label class="block text-xs font-bold text-slate-700 mb-1">Critical Systems &amp; Physical Shutoffs</label>
+              <textarea id="inc-systems" oninput="updateIncidentPlan()" rows="2" placeholder="Main email, accounting, water shutoff behind barn, utility outage line." class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:border-slate-900"></textarea>
+            </div>
+          </div>
+
+          <div class="lg:col-span-6 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="text-xs font-bold uppercase tracking-wider text-slate-500">Live 1-Page Sheet</span>
+              <div class="flex flex-wrap gap-2">
+                <button onclick="downloadIncidentPlan()" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs">⬇ Download (.txt)</button>
+                <button onclick="window.print()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs">🖨️ Print / PDF</button>
+                <button onclick="copyIncidentPlan()" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs">Copy</button>
+              </div>
+            </div>
+
+            <div id="incident-printable" class="rounded-2xl bg-slate-50 border-2 border-slate-200 p-5 space-y-3 text-xs">
+              <div class="border-b border-slate-300 pb-2.5 flex items-start justify-between">
+                <div>
+                  <div class="text-[10px] font-extrabold uppercase tracking-wider text-rose-700">Emergency &amp; Incident Response Sheet</div>
+                  <h3 id="prev-org" class="text-base font-extrabold text-slate-900 mt-0.5">[Your Organization / Property Name]</h3>
+                </div>
+                <span id="prev-date" class="text-[10px] text-slate-500 font-mono"></span>
+              </div>
+              <div class="grid sm:grid-cols-2 gap-2.5">
+                <div class="p-2.5 rounded-lg bg-white border border-slate-200"><div class="text-[10px] text-slate-500 uppercase font-bold">Primary Contact</div><div id="prev-lead" class="font-semibold text-slate-900 mt-0.5">Not set yet</div></div>
+                <div class="p-2.5 rounded-lg bg-white border border-slate-200"><div class="text-[10px] text-slate-500 uppercase font-bold">Backup Contact</div><div id="prev-backup-contact" class="font-semibold text-slate-900 mt-0.5">Not set yet</div></div>
+                <div class="p-2.5 rounded-lg bg-white border border-slate-200"><div class="text-[10px] text-slate-500 uppercase font-bold">IT / Tech Support</div><div id="prev-it" class="font-semibold text-slate-900 mt-0.5">Not set yet</div></div>
+                <div class="p-2.5 rounded-lg bg-white border border-slate-200"><div class="text-[10px] text-slate-500 uppercase font-bold">Bank &amp; Insurance</div><div id="prev-bank" class="font-semibold text-slate-900 mt-0.5">Not set yet</div></div>
+              </div>
+              <div class="p-3 rounded-lg bg-white border border-slate-200">
+                <div class="text-[10px] text-slate-500 uppercase font-bold">Backups &amp; Recovery</div>
+                <div id="prev-backups" class="text-slate-800 mt-0.5 whitespace-pre-line">Add where your offline/cloud backups are kept.</div>
+              </div>
+              <div class="p-3 rounded-lg bg-white border border-slate-200">
+                <div class="text-[10px] text-slate-500 uppercase font-bold">Critical Systems &amp; Shutoffs</div>
+                <div id="prev-systems" class="text-slate-800 mt-0.5 whitespace-pre-line">Add key software accounts, utilities, or site shutoffs.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Document Organizer -->
+      <section class="rounded-2xl bg-white border border-slate-200 shadow-sm p-6 sm:p-8">
+        <div class="flex flex-wrap items-start justify-between gap-4 mb-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-sky-700">Saved Privately in Your Browser</span>
+            <h2 class="text-xl font-extrabold text-slate-900 mt-1">Document Organizer &amp; Renewal Tracker</h2>
+            <p class="text-sm text-slate-600 mt-1">Keep track of where essential paperwork lives and when policies or permits renew.</p>
+          </div>
+          <button onclick="exportDocumentOrganizer()" class="px-3.5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs">⬇ Export My List (.csv)</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs sm:text-sm">
+            <thead>
+              <tr class="border-b border-slate-200 text-slate-500 text-[11px] uppercase tracking-wider">
+                <th class="py-2.5 pr-3">Ready</th>
+                <th class="py-2.5 px-2">Document</th>
+                <th class="py-2.5 px-2">Where It’s Stored</th>
+                <th class="py-2.5 pl-2">Renewal Date</th>
+              </tr>
+            </thead>
+            <tbody id="doc-organizer-body" class="divide-y divide-slate-100"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- VIEW 4: MY PROGRESS (NO LOGIN, LOCAL STORAGE HISTORY & ROADMAP)    -->
+    <!-- ================================================================== -->
+    <div id="view-progress" class="main-view hidden max-w-6xl mx-auto px-4 sm:px-6 py-8 space-y-6">
+      <!-- Top Progress Summary Cards -->
+      <div class="rounded-3xl bg-slate-900 text-white p-6 sm:p-8 shadow-xl">
+        <div class="flex flex-wrap items-start justify-between gap-4 mb-6">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-400">Saved Privately on This Device</span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold mt-1">My Progress</h1>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1">Check back each month or season to record a new snapshot and watch your improvement grow.</p>
+          </div>
+          <button onclick="saveProgressSnapshot('Manual Check-In')" class="px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs transition-all">
+            + Record Check-In Now
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="rounded-2xl bg-slate-800/80 border border-slate-700 p-4">
+            <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Last Check-In</div>
+            <div id="prog-last-checkin" class="text-lg sm:text-xl font-extrabold text-white mt-1">Not Yet</div>
+          </div>
+          <div class="rounded-2xl bg-slate-800/80 border border-slate-700 p-4">
+            <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Readiness Score</div>
+            <div id="prog-current-score" class="text-2xl sm:text-3xl font-extrabold text-emerald-400 mt-1">--</div>
+          </div>
+          <div class="rounded-2xl bg-slate-800/80 border border-slate-700 p-4">
+            <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Previous Score</div>
+            <div id="prog-prev-score" class="text-2xl sm:text-3xl font-extrabold text-slate-300 mt-1">--</div>
+          </div>
+          <div class="rounded-2xl bg-slate-800/80 border border-slate-700 p-4">
+            <div class="text-[11px] uppercase tracking-wider text-slate-400 font-semibold">Improvement</div>
+            <div id="prog-delta" class="text-2xl sm:text-3xl font-extrabold text-sky-400 mt-1">--</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Saved Scores Across All 4 Tool Areas -->
+      <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div onclick="goToTool('cyber')" class="cursor-pointer rounded-2xl bg-white border border-slate-200 hover:border-slate-400 p-5 transition-all">
+          <div class="text-xs font-bold text-slate-500">🔐 Cyber Checkup</div>
+          <div id="card-score-cyber" class="text-2xl font-extrabold text-slate-900 mt-1">0 / 10</div>
+          <div class="text-xs text-indigo-700 font-semibold mt-2">Open Tool →</div>
+        </div>
+        <div onclick="goToTool('property')" class="cursor-pointer rounded-2xl bg-white border border-slate-200 hover:border-slate-400 p-5 transition-all">
+          <div class="text-xs font-bold text-slate-500">🌱 Environmental Risk</div>
+          <div id="card-score-env" class="text-2xl font-extrabold text-slate-900 mt-1">Low (0)</div>
+          <div class="text-xs text-emerald-700 font-semibold mt-2">Open Tool →</div>
+        </div>
+        <div onclick="goToTool('grant')" class="cursor-pointer rounded-2xl bg-white border border-slate-200 hover:border-slate-400 p-5 transition-all">
+          <div class="text-xs font-bold text-slate-500">💰 Grant Readiness</div>
+          <div id="card-score-grant" class="text-2xl font-extrabold text-slate-900 mt-1">0%</div>
+          <div class="text-xs text-amber-700 font-semibold mt-2">Open Tool →</div>
+        </div>
+        <div onclick="goToTool('health')" class="cursor-pointer rounded-2xl bg-white border border-slate-200 hover:border-slate-400 p-5 transition-all">
+          <div class="text-xs font-bold text-slate-500">📋 Business Health</div>
+          <div id="card-score-health" class="text-2xl font-extrabold text-slate-900 mt-1">0%</div>
+          <div class="text-xs text-sky-700 font-semibold mt-2">Open Tool →</div>
+        </div>
+      </div>
+
+      <!-- My 30-Day Action Plan (Completed Actions) -->
+      <section class="rounded-2xl bg-white border border-slate-200 shadow-sm p-6 sm:p-8">
+        <div class="flex flex-wrap items-start justify-between gap-4 mb-5">
+          <div>
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-700">Completed Actions</span>
+            <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">My 30-Day Action Plan</h2>
+            <p class="text-sm text-slate-600 mt-1">Check off tasks as you finish them or add your own reminders.</p>
+          </div>
+          <div class="flex items-center gap-2">
+            <span id="plan-progress-badge" class="px-3 py-1.5 rounded-lg bg-emerald-100 text-emerald-800 text-xs font-bold">0 Done</span>
+            <button onclick="copy30DayPlan()" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs">Copy Plan</button>
+          </div>
+        </div>
+
+        <div class="mb-5 p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-col sm:flex-row gap-2">
+          <input id="custom-task-input" type="text" placeholder="Add a custom task (e.g., Schedule well water test)..." class="flex-1 px-3 py-2 rounded-lg border border-slate-300 bg-white text-sm focus:outline-none focus:border-slate-900" />
+          <select id="custom-task-week" class="px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs font-semibold text-slate-700">
+            <option value="1">Week 1</option>
+            <option value="2">Week 2</option>
+            <option value="3">Week 3</option>
+            <option value="4">Week 4</option>
+          </select>
+          <button onclick="addCustomPlanTask()" class="px-4 py-2 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shrink-0">+ Add Task</button>
+        </div>
+
+        <div id="readiness-30day-plan" class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+      </section>
+
+      <!-- Improvement History Log -->
+      <section class="rounded-2xl bg-white border border-slate-200 shadow-sm p-6 sm:p-8">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <div>
+            <h2 class="text-xl font-extrabold text-slate-900">Improvement History</h2>
+            <p class="text-xs text-slate-600">Every time you click “Save Check-In” in a tool, your snapshot is logged here.</p>
+          </div>
+          <button onclick="clearHistoryLog()" class="px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-100 text-xs font-semibold text-slate-500">Clear History</button>
+        </div>
+        <div id="progress-history-list" class="space-y-2.5 text-sm"></div>
+      </section>
+    </div>
+
+    <!-- ================================================================== -->
+    <!-- VIEW 5: SUPPORT (DONATIONS & KEEPING IT FREE)                      -->
+    <!-- ================================================================== -->
+    <div id="view-support" class="main-view hidden max-w-4xl mx-auto px-4 sm:px-6 py-12">
+      <div class="rounded-3xl bg-gradient-to-br from-slate-900 via-slate-900 to-emerald-950 text-white p-6 sm:p-10 shadow-xl">
+        <div class="grid md:grid-cols-12 gap-8 items-center">
+          <div class="md:col-span-7">
+            <span class="inline-flex px-3 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold mb-3">Community-Supported Public Toolkit</span>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight mb-3">Help Keep TriSector Toolkit 100% Free</h1>
+            <p class="text-sm text-slate-300 leading-relaxed mb-4">
+              No logins, no paywalls, no ads, and no selling your data. If these tools, checklists, or property resources saved you time or helped protect your land, farm, nonprofit, or small business, consider chipping in to fund future tools and seasonal guides.
+            </p>
+            <p class="text-xs text-slate-400">
+              Built and maintained as a free public resource by <strong class="text-slate-200">TriSector Technology LLC</strong>.
+            </p>
+          </div>
+
+          <div class="md:col-span-5 rounded-2xl bg-white/10 backdrop-blur border border-white/15 p-5">
+            <div class="text-xs font-semibold uppercase tracking-wider text-emerald-300 mb-3">Choose a Support Amount</div>
+            <div class="grid grid-cols-3 gap-2 mb-3">
+              <button onclick="selectDonation(5)" class="don-btn py-2 rounded-xl bg-white/10 hover:bg-white/20 text-sm font-bold border border-white/15">$5</button>
+              <button onclick="selectDonation(15)" class="don-btn py-2 rounded-xl bg-emerald-500 text-slate-950 text-sm font-bold border border-emerald-400">$15</button>
+              <button onclick="selectDonation(35)" class="don-btn py-2 rounded-xl bg-white/10 hover:bg-white/20 text-sm font-bold border border-white/15">$35</button>
+            </div>
+            <button onclick="triggerDonation()" class="w-full py-3 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-sm transition-all shadow-lg">
+              Support TriSector Toolkit (<span id="selected-don-label">$15</span>) →
+            </button>
+            <p class="text-[11px] text-slate-300 text-center mt-2.5">
+              Connect this button to your Stripe, PayPal, or Ko-fi checkout URL.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-white border-t border-slate-200 py-7 px-4 sm:px-6 mt-auto">
+    <div class="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <div>
+        <strong class="text-slate-800">TriSector Toolkit</strong> • Free tools for Cybersecurity, Land &amp; Environment, Grants &amp; Operations
+      </div>
+      <div class="flex items-center gap-4">
+        <button onclick="openMainView('resources')" class="hover:text-slate-900 font-medium">Resource Library</button>
+        <button onclick="openMainView('progress')" class="hover:text-slate-900 font-medium">My Progress</button>
+        <button onclick="openMainView('support')" class="text-emerald-700 hover:underline font-bold">Support the Toolkit</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== APPLICATION JAVASCRIPT ==================== -->
+  <script>
+    // -------------------- TOAST, DOWNLOAD & CLIPBOARD HELPERS --------------------
+    function showToast(message, tone = 'emerald') {
+      const container = document.getElementById('toast-container');
+      const colors = {
+        emerald: 'bg-slate-900 text-emerald-300 border-emerald-500/40',
+        sky: 'bg-slate-900 text-sky-300 border-sky-500/40',
+        amber: 'bg-slate-900 text-amber-300 border-amber-500/40'
+      };
+      const el = document.createElement('div');
+      el.className = `pointer-events-auto px-4 py-3 rounded-xl border shadow-xl text-xs font-semibold transition-all ${colors[tone] || colors.emerald}`;
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        setTimeout(() => el.remove(), 300);
+      }, 3200);
+    }
+
+    function downloadFile(filename, content, mimeType = 'text/plain;charset=utf-8') {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+    }
+
+    function copyTextFallback(text, successMsg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg, 'emerald');
+      } catch (e) {
+        showToast('Unable to copy automatically in this browser.', 'amber');
+      }
+      document.body.removeChild(ta);
+    }
+
+    // -------------------- MAIN NAVIGATION & TOOL ROUTING --------------------
+    function openMainView(viewId) {
+      ['home', 'tools', 'resources', 'progress', 'support'].forEach(id => {
+        document.getElementById(`view-${id}`).classList.toggle('hidden', id !== viewId);
+        const nav = document.getElementById(`nav-${id}`);
+        if (nav) {
+          if (id === viewId) {
+            nav.className = 'nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold bg-slate-900 text-white transition-all';
+          } else if (id === 'support') {
+            nav.className = 'nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold text-emerald-700 hover:bg-emerald-50 transition-all';
+          } else {
+            nav.className = 'nav-btn px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-600 hover:bg-slate-100 transition-all';
+          }
+        }
+        const mnav = document.getElementById(`mnav-${id}`);
+        if (mnav) {
+          mnav.className = id === viewId
+            ? 'mnav-btn flex-1 px-2.5 py-1.5 rounded-lg text-xs font-bold bg-slate-900 text-white whitespace-nowrap'
+            : 'mnav-btn flex-1 px-2.5 py-1.5 rounded-lg text-xs font-bold text-slate-600 bg-slate-50 whitespace-nowrap';
+        }
+      });
+      if (viewId === 'progress') renderProgressDashboard();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function selectToolTab(toolId) {
+      ['cyber', 'property', 'grant', 'health'].forEach(id => {
+        document.getElementById(`tpanel-${id}`).classList.toggle('hidden', id !== toolId);
+        const btn = document.getElementById(`ttab-${id}`);
+        btn.className = id === toolId
+          ? 'ttab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-slate-900 text-white'
+          : 'ttab px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-100';
+      });
+    }
+
+    function goToTool(toolId) {
+      openMainView('tools');
+      selectToolTab(toolId);
+    }
+
+    // ====================================================================
+    // 1. SEASONAL PREPAREDNESS MODULE (AUTO-DETECTS CURRENT SEASON)
+    // ====================================================================
+    const seasonalData = {
+      winter: {
+        title: 'Winter Preparedness',
+        desc: 'Protect pipes, backup power, fuel storage, and year-end digital backups before deep freezes and ice storms hit.',
+        items: [
+          'Test backup generator, batteries, and utility outage contact numbers',
+          'Insulate exposed water pipes, wellheads, and outdoor spigots',
+          'Run a year-end offline backup of accounting, tax, and property files',
+          'Inspect fuel tanks, heating vents, and barn/shop fire extinguishers',
+          'Print an updated copy of your 1-Page Incident Response Sheet'
+        ]
+      },
+      spring: {
+        title: 'Spring Flood Readiness',
+        desc: 'Prepare drainage, culverts, and flood documentation ahead of heavy spring rains and snowmelt.',
+        items: [
+          'Clear culverts, drainage ditches, and gutters of winter debris',
+          'Verify your parcel’s FEMA Flood Map zone and flood insurance status',
+          'Walk slopes and low spots after the first heavy rain to spot erosion',
+          'Schedule an annual private well water quality test (bacteria & nitrates)',
+          'Move stored chemicals, fertilizers, and fuels off low ground'
+        ]
+      },
+      summer: {
+        title: 'Summer Water Management',
+        desc: 'Monitor water supply, heat stress, storm surges, and equipment maintenance during peak operating months.',
+        items: [
+          'Check EPA “How’s My Waterway?” for local watershed advisories',
+          'Inspect irrigation lines, pond levels, and rainwater drainage paths',
+          'Verify surge protectors and cloud backups ahead of summer lightning storms',
+          'Review equipment inventory and log mid-season maintenance',
+          'Check grant deadlines for fall/winter conservation or nonprofit funding'
+        ]
+      },
+      fall: {
+        title: 'Fall Documentation Review',
+        desc: 'Audit your records, renewals, access permissions, and winterization plans before year-end.',
+        items: [
+          'Update Document Organizer with insurance, permit, and license renewals',
+          'Review who has access to email, banking, and shared accounts; remove old users',
+          'Test restoring one critical file from your offline or cloud backup',
+          'Organize receipts, P&L statements, and grant reports for tax season',
+          'Walk property boundaries and outbuildings before winter weather arrives'
+        ]
+      }
+    };
+
+    let currentSeason = 'winter';
+    let seasonalDone = {};
+
+    function detectCurrentSeason() {
+      const m = new Date().getMonth(); // 0=Jan ... 11=Dec
+      if (m === 11 || m <= 1) return 'winter';
+      if (m >= 2 && m <= 4) return 'spring';
+      if (m >= 5 && m <= 7) return 'summer';
+      return 'fall';
+    }
+
+    function selectSeason(seasonKey) {
+      currentSeason = seasonKey;
+      ['winter', 'spring', 'summer', 'fall'].forEach(k => {
+        const btn = document.getElementById(`stab-${k}`);
+        btn.className = k === seasonKey
+          ? 'stab px-3.5 py-2 rounded-xl text-xs font-bold bg-sky-600 text-white'
+          : 'stab px-3.5 py-2 rounded-xl text-xs font-bold bg-slate-100 text-slate-700 hover:bg-slate-200';
+      });
+      renderSeasonalChecklist();
+    }
+
+    function toggleSeasonalItem(seasonKey, idx) {
+      if (!seasonalDone[seasonKey]) seasonalDone[seasonKey] = [];
+      if (seasonalDone[seasonKey].includes(idx)) {
+        seasonalDone[seasonKey] = seasonalDone[seasonKey].filter(i => i !== idx);
+      } else {
+        seasonalDone[seasonKey].push(idx);
+      }
+      try { localStorage.setItem('trisector_seasonal_done', JSON.stringify(seasonalDone)); } catch (e) {}
+      renderSeasonalChecklist();
+    }
+
+    function renderSeasonalChecklist() {
+      const data = seasonalData[currentSeason];
+      const doneArr = seasonalDone[currentSeason] || [];
+      document.getElementById('season-tip-title').textContent = data.title;
+      document.getElementById('season-tip-desc').textContent = data.desc;
+      document.getElementById('season-progress-pill').textContent = `${doneArr.length} / ${data.items.length} Done`;
+
+      document.getElementById('seasonal-checklist-container').innerHTML = data.items.map((item, idx) => {
+        const checked = doneArr.includes(idx);
+        return `
+          <label class="flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer transition-all ${checked ? 'bg-emerald-50 border-emerald-300' : 'bg-slate-50 border-slate-200 hover:bg-slate-100'}">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleSeasonalItem('${currentSeason}', ${idx})" class="mt-0.5 w-4 h-4 accent-emerald-600 shrink-0" />
+            <span class="text-xs sm:text-sm font-medium ${checked ? 'line-through text-slate-400' : 'text-slate-800'}">${item}</span>
+          </label>
+        `;
+      }).join('');
+    }
+
+    // ====================================================================
+    // 2. DOWNLOADABLE RESOURCE LIBRARY TEMPLATES
+    // ====================================================================
+    function downloadTemplate(type) {
+      if (type === 'equipment') {
+        const csv = `Asset ID,Item Name,Category,Make / Model,Serial Number,Purchase Date,Replacement Value ($),Location,Maintenance Due,Notes
+EQ-001,Primary Office Laptop,Computer / IT,,SN-000000,,1200,Main Office,,Disk encryption enabled
+EQ-002,Backup Generator,Power / Facility,,,,,Barn / Utility Room,,Test monthly
+EQ-003,External Backup Drive,IT / Backup,,,,,Fireproof Safe,,Unplugged offline copy`;
+        downloadFile('TriSector_Equipment_Inventory_Template.csv', csv, 'text/csv;charset=utf-8');
+        showToast('Downloaded Equipment Inventory Template (.csv)!', 'emerald');
+      } else if (type === 'vendor') {
+        const csv = `Category,Vendor / Organization,Account Number,Primary Contact,24/7 Emergency Phone,Website,Notes
+Electric Utility,Example Power Co,ACCT-0000,Outage Line,800-555-0100,https://,
+Water / Well Service,,,,,,
+Internet / Phone Provider,,,,,,
+IT / Tech Support,,,,,,
+Primary Bank (Fraud Line),,,,,,
+Insurance Agent / Claims,,,,,,
+Fuel / Equipment Supplier,,,,,,`;
+        downloadFile('TriSector_Vendor_Tracking_Sheet.csv', csv, 'text/csv;charset=utf-8');
+        showToast('Downloaded Vendor Tracking Sheet (.csv)!', 'emerald');
+      } else if (type === 'grant') {
+        const csv = `Grant Name,Funder / Agency,Max Award ($),Match Required?,Deadline,UEI / SAM Required?,Status,Portal URL,Next Action
+USDA EQIP Conservation,USDA NRCS,25000,Cost-Share,2027-03-15,Yes,Research,https://www.nrcs.usda.gov,Contact local NRCS office
+Local Community Resilience Grant,Community Foundation,10000,No,,No,Research,,Draft 1-page project summary`;
+        downloadFile('TriSector_Grant_Application_Tracker.csv', csv, 'text/csv;charset=utf-8');
+        showToast('Downloaded Grant Application Tracker (.csv)!', 'emerald');
+      } else if (type === 'property_checklist') {
+        const txt = `TRISECTOR TOOLKIT — PROPERTY INSPECTION CHECKLIST
+====================================================
+Date: ${new Date().toLocaleDateString()}
+Property / Parcel: ________________________________
+
+WATER & DRAINAGE
+[ ] Check gutters, downspouts, and culverts for blockages
+[ ] Note any standing water or ponding after heavy rain
+[ ] Inspect private wellhead cap and surrounding 50-ft buffer
+[ ] Confirm last drinking water test date: ________________
+
+SOIL, SLOPES & STORAGE
+[ ] Check slopes and ditches for bare soil or erosion ruts
+[ ] Verify fuels, oils, and fertilizers are on containment away from drains
+[ ] Inspect fencing, gates, and access roads for emergency vehicles
+
+UTILITIES & SAFETY
+[ ] Label main water, gas, and electric shutoff locations
+[ ] Check smoke/CO detectors and fire extinguishers in shops/outbuildings
+[ ] Save photos of property baseline for insurance records
+`;
+        downloadFile('TriSector_Property_Inspection_Checklist.txt', txt);
+        showToast('Downloaded Property Inspection Checklist (.txt)!', 'emerald');
+      } else if (type === 'seasonal') {
+        const lines = ['TRISECTOR TOOLKIT — 4-SEASON PREPAREDNESS CHECKLIST', '====================================================', ''];
+        Object.values(seasonalData).forEach(s => {
+          lines.push(s.title.toUpperCase());
+          s.items.forEach(i => lines.push(`[ ] ${i}`));
+          lines.push('');
+        });
+        downloadFile('TriSector_Seasonal_Preparedness_Checklist.txt', lines.join('\n'));
+        showToast('Downloaded Seasonal Preparedness Checklist (.txt)!', 'emerald');
+      } else if (type === 'backup') {
+        const txt = `TRISECTOR TOOLKIT — 3-2-1 BACKUP PROCEDURE
+===========================================
+Date: ${new Date().toLocaleDateString()}
+
+THE 3-2-1 RULE:
+- 3 total copies of critical files
+- 2 different storage types (computer + external drive)
+- 1 copy stored off-site or in encrypted cloud storage
+
+CRITICAL FOLDERS:
+[ ] Accounting, Tax & Payroll -> Location: ___________________
+[ ] Customer / Member / Donor Lists -> Location: _____________
+[ ] Deeds, Permits & Insurance -> Location: __________________
+
+QUARTERLY RESTORE TEST LOG:
+Date: _________  File Restored: _______________  Worked? [ ] Yes [ ] No
+`;
+        downloadFile('TriSector_Backup_Procedure.txt', txt);
+        showToast('Downloaded 3-2-1 Backup Procedure (.txt)!', 'emerald');
+      }
+    }
+
+    // ====================================================================
+    // 3. CYBER CHECKUP (10 QUESTIONS + 1 RECOMMENDED NEXT STEP)
+    // ====================================================================
+    const cyberItems = [
+      { q: 'Multi-Factor Authentication (MFA) is turned on for email, banking, and accounting.', title: 'Turn on MFA for email and banking', desc: 'Enabling app-based MFA on email and financial accounts blocks over 90% of account takeovers in under 10 minutes.', btn: 'Download Backup Procedure →', action: () => downloadTemplate('backup') },
+      { q: 'Passwords are unique across accounts (using a password manager).', title: 'Set up a free password manager', desc: 'Using a tool like Bitwarden ensures one leaked password cannot unlock your email, bank, or website.', btn: 'Open Resource Library →', action: () => openMainView('resources') },
+      { q: 'Important files are backed up automatically offline or to encrypted cloud storage.', title: 'Create a 3-2-1 backup procedure', desc: 'Download our 3-2-1 backup template and list your 3 most critical folders so ransomware or a broken laptop cannot stop you.', btn: '⬇ Download Backup Template', action: () => downloadTemplate('backup') },
+      { q: 'Automatic software updates are enabled on all computers and phones.', title: 'Enable automatic security updates', desc: 'Turn on automatic OS and browser updates on every computer and phone used for business or finances.', btn: 'Open My Action Plan →', action: () => openMainView('progress') },
+      { q: 'Guest Wi-Fi is separated from work devices and smart sensors.', title: 'Turn on your router’s Guest Wi-Fi', desc: 'Keep visitors and smart devices off the same Wi-Fi network as your office computers and accounting.', btn: 'Open Resource Library →', action: () => openMainView('resources') },
+      { q: 'Default router and Wi-Fi admin passwords have been changed.', title: 'Change default Wi-Fi router passwords', desc: 'Replace the factory admin password printed on the router sticker with a strong unique password.', btn: 'Open My Action Plan →', action: () => openMainView('progress') },
+      { q: 'Staff or family know how to spot phishing and verify wire/invoice requests.', title: 'Set a phone-verification rule for payments', desc: 'Always confirm any urgent wire transfer or bank change by calling a known phone number—never by replying to an email.', btn: 'Open Vendor Tracking Sheet →', action: () => downloadTemplate('vendor') },
+      { q: 'Laptops and phones use screen locks and disk encryption (BitLocker/FileVault).', title: 'Turn on laptop disk encryption', desc: 'Enable BitLocker (Windows) or FileVault (Mac) so lost or stolen devices cannot be read.', btn: 'Download Equipment Sheet →', action: () => downloadTemplate('equipment') },
+      { q: 'Former employees, contractors, or volunteers have access removed promptly.', title: 'Audit who still has account access', desc: 'Review your email, banking, and website logins today and remove anyone who no longer needs access.', btn: 'Open Document Organizer →', action: () => openMainView('resources') },
+      { q: 'You have a written 1-page plan for what to do if a device or account is hacked.', title: 'Build your 1-page Incident Response Sheet', desc: 'Fill in your emergency contacts and backup locations in our Incident Builder and print a copy.', btn: 'Open Incident Builder →', action: () => openMainView('resources') }
+    ];
+    const cyberChecked = new Set();
+    let currentCyberAction = () => downloadTemplate('backup');
+
+    function renderCyberQuestions() {
+      document.getElementById('cyber-questions').innerHTML = cyberItems.map((item, idx) => {
+        const isChecked = cyberChecked.has(idx);
+        return `
+          <label class="flex items-start gap-3 p-3.5 rounded-xl border cursor-pointer transition-all ${isChecked ? 'bg-emerald-50 border-emerald-300' : 'bg-slate-50 border-slate-200 hover:bg-slate-100'}">
+            <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleCyber(${idx})" class="mt-0.5 w-4 h-4 accent-emerald-600 shrink-0" />
+            <span class="text-xs sm:text-sm font-medium text-slate-800"><strong class="text-slate-400 mr-1">${idx + 1}.</strong> ${item.q}</span>
+          </label>
+        `;
+      }).join('');
+      updateCyberScore();
+    }
+
+    function toggleCyber(idx) {
+      if (cyberChecked.has(idx)) cyberChecked.delete(idx);
+      else cyberChecked.add(idx);
+      try { localStorage.setItem('trisector_cyber_checked', JSON.stringify([...cyberChecked])); } catch (e) {}
+      renderCyberQuestions();
+    }
+
+    function resetCyber() {
+      cyberChecked.clear();
+      try { localStorage.removeItem('trisector_cyber_checked'); } catch (e) {}
+      renderCyberQuestions();
+      showToast('Cyber Checkup reset.', 'sky');
+    }
+
+    function updateCyberScore() {
+      const count = cyberChecked.size;
+      document.getElementById('cyber-score-num').textContent = `${count}/10`;
+      const badge = document.getElementById('cyber-grade-badge');
+      const desc = document.getElementById('cyber-status-desc');
+
+      if (count >= 9) {
+        badge.textContent = 'Strong';
+        badge.className = 'px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold';
+        desc.textContent = 'Great security habits! Save your score to My Progress and test restoring a backup this quarter.';
+      } else if (count >= 6) {
+        badge.textContent = 'Good Progress';
+        badge.className = 'px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold';
+        desc.textContent = 'Solid baseline. Knock out the single recommended step on the right next.';
+      } else {
+        badge.textContent = 'Needs Attention';
+        badge.className = 'px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-300 text-xs font-bold';
+        desc.textContent = 'Start with one high-impact step today—small fixes eliminate most common threats.';
+      }
+
+      const firstMissing = cyberItems.find((_, idx) => !cyberChecked.has(idx));
+      if (!firstMissing) {
+        document.getElementById('cyber-next-title').textContent = 'All 10 Cyber Essentials Complete!';
+        document.getElementById('cyber-next-desc').textContent = 'Record your score in My Progress and download the 3-2-1 Backup log to test a file restore next quarter.';
+        document.getElementById('cyber-next-btn').textContent = 'Save Score to My Progress →';
+        currentCyberAction = () => saveProgressSnapshot('Cyber Checkup');
+      } else {
+        document.getElementById('cyber-next-title').textContent = firstMissing.title;
+        document.getElementById('cyber-next-desc').textContent = firstMissing.desc;
+        document.getElementById('cyber-next-btn').textContent = firstMissing.btn;
+        currentCyberAction = firstMissing.action;
+      }
+      renderProgressDashboard();
+    }
+
+    function runCyberNextAction() {
+      if (currentCyberAction) currentCyberAction();
+    }
+
+    function copyCyberReport() {
+      const missing = cyberItems.filter((_, idx) => !cyberChecked.has(idx)).map((m, i) => `${i + 1}. ${m.title}`).join('\n');
+      copyTextFallback(`TriSector Toolkit — Cyber Checkup (${cyberChecked.size}/10)\n\nNext Steps:\n${missing || 'All 10 essentials complete!'}`, 'Cyber checklist copied!');
+    }
+
+    // ====================================================================
+    // 4. PROPERTY INSIGHTS (COUNTY/STATE TOOLKIT + ENV RISK CALCULATOR)
+    // ====================================================================
+    let savedProperty = { label: '', county: '', state: '', zip: '', notes: '' };
+    const ruralTasks = [
+      'Checked official FEMA Flood Zone map for parcel',
+      'Downloaded USDA Web Soil Survey report',
+      'Reviewed local stream health on EPA How’s My Waterway',
+      'Checked County GIS parcel boundaries & elevation',
+      'Verified private well / septic setbacks & water test date',
+      'Located County Soil & Water Conservation District contact'
+    ];
+    let ruralDone = [];
+
+    function saveAndGeneratePropertyLinks() {
+      const label = document.getElementById('prop-label').value.trim();
+      const county = document.getElementById('prop-county').value.trim();
+      const state = document.getElementById('prop-state').value.trim();
+      const zip = document.getElementById('prop-zip').value.trim();
+      if (!county || !state) {
+        showToast('Enter both a County and a State to build local property links.', 'amber');
+        return;
+      }
+      savedProperty = { ...savedProperty, label: label || `${county} County Property`, county, state, zip };
+      try { localStorage.setItem('trisector_property_profile', JSON.stringify(savedProperty)); } catch (e) {}
+      renderPropertyLinks();
+      showToast(`Saved ${county} County, ${state} and built local map links!`, 'emerald');
+    }
+
+    function savePropertyNotes() {
+      savedProperty.notes = document.getElementById('prop-notes').value;
+      try { localStorage.setItem('trisector_property_profile', JSON.stringify(savedProperty)); } catch (e) {}
+    }
+
+    function renderPropertyLinks() {
+      const grid = document.getElementById('property-links-grid');
+      const banner = document.getElementById('property-results-banner');
+      const hasLoc = Boolean(savedProperty.county && savedProperty.state);
+      const qCountyState = encodeURIComponent(`${savedProperty.county} County ${savedProperty.state}`);
+      const qWater = encodeURIComponent(savedProperty.zip || `${savedProperty.county} County, ${savedProperty.state}`);
+
+      if (hasLoc) {
+        banner.classList.remove('hidden');
+        document.getElementById('property-results-title').textContent =
+          `📍 Saved Property: ${savedProperty.label} — ${savedProperty.county} County, ${savedProperty.state}${savedProperty.zip ? ' (' + savedProperty.zip + ')' : ''}`;
+      } else {
+        banner.classList.add('hidden');
+      }
+
+      const cards = [
+        {
+          icon: '🛡️', badge: 'FEMA FLOOD',
+          title: 'FEMA Flood Map Service Center',
+          desc: hasLoc ? `Check official flood zones for ${savedProperty.county} County, ${savedProperty.state}.` : 'Verify official 100-year/500-year flood hazard zones by address.',
+          url: 'https://msc.fema.gov/portal/home', cta: 'Open FEMA Maps ↗'
+        },
+        {
+          icon: '🌱', badge: 'USDA SOIL',
+          title: 'USDA Web Soil Survey',
+          desc: 'Draw your parcel to inspect soil types, drainage ratings, septic suitability, and farm capability.',
+          url: 'https://websoilsurvey.nrcs.usda.gov/', cta: 'Open Soil Survey ↗'
+        },
+        {
+          icon: '🏛️', badge: 'COUNTY GIS',
+          title: hasLoc ? `${savedProperty.county} County GIS & Parcels` : 'County GIS & Parcel Viewer',
+          desc: hasLoc ? `Search official ${savedProperty.county} County, ${savedProperty.state} parcel lines and auditor records.` : 'Enter a County and State above for a direct parcel lookup.',
+          url: hasLoc ? `https://www.google.com/search?q=${qCountyState}+GIS+parcel+map+auditor` : 'https://apps.nationalmap.gov/viewer/',
+          cta: hasLoc ? `Find ${savedProperty.county} GIS ↗` : 'Open USGS Map ↗'
+        },
+        {
+          icon: '💧', badge: 'WATERSHED',
+          title: hasLoc ? `EPA Watershed (${savedProperty.zip || savedProperty.county})` : 'EPA “How’s My Waterway?”',
+          desc: 'Check local stream health, drinking water providers, and impaired watershed listings.',
+          url: hasLoc ? `https://mywaterway.epa.gov/community/${qWater}/overview` : 'https://mywaterway.epa.gov/', cta: 'Check Watershed ↗'
+        },
+        {
+          icon: '🌾', badge: 'CONSERVATION',
+          title: hasLoc ? `${savedProperty.county} Soil & Water District` : 'Local Soil & Water District',
+          desc: 'Free local advice on drainage, erosion control, pond care, and USDA cost-share programs.',
+          url: hasLoc ? `https://www.google.com/search?q=${qCountyState}+Soil+and+Water+Conservation+District` : 'https://www.nrcs.usda.gov/',
+          cta: hasLoc ? 'Find Local Office ↗' : 'Explore USDA NRCS ↗'
+        },
+        {
+          icon: '🗺️', badge: 'ELEVATION',
+          title: 'USGS National Map & Contours',
+          desc: 'Inspect elevation contours, drainage paths, and historical aerial imagery.',
+          url: 'https://apps.nationalmap.gov/viewer/', cta: 'Open USGS Viewer ↗'
+        }
+      ];
+
+      grid.innerHTML = cards.map(c => `
+        <div class="rounded-2xl border border-slate-200 bg-slate-50/70 p-4 flex flex-col justify-between gap-3">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1.5">
+              <span class="text-lg">${c.icon}</span>
+              <span class="px-2 py-0.5 rounded bg-slate-200 text-slate-700 text-[10px] font-bold">${c.badge}</span>
+            </div>
+            <h3 class="font-bold text-slate-900 text-sm">${c.title}</h3>
+            <p class="text-xs text-slate-600 mt-1 leading-relaxed">${c.desc}</p>
+          </div>
+          <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center w-full py-2 px-3 rounded-xl bg-white hover:bg-slate-900 hover:text-white text-slate-800 border border-slate-300 font-bold text-xs transition-all">
+            ${c.cta}
+          </a>
+        </div>
+      `).join('');
+    }
+
+    function downloadPropertyBrief() {
+      const txt = `TRISECTOR TOOLKIT — PROPERTY RESEARCH BRIEF
+============================================
+Property: ${savedProperty.label}
+Location: ${savedProperty.county} County, ${savedProperty.state} ${savedProperty.zip}
+Date: ${new Date().toLocaleDateString()}
+
+CHECKLIST (${ruralDone.length}/${ruralTasks.length}):
+${ruralTasks.map((t, i) => `[${ruralDone.includes(i) ? 'x' : ' '}] ${t}`).join('\n')}
+
+NOTES:
+${savedProperty.notes || '(No notes yet)'}
+`;
+      downloadFile(`Property_Brief_${savedProperty.county || 'Site'}.txt`, txt);
+      showToast('Downloaded Property Research Brief (.txt)!', 'emerald');
+    }
+
+    function toggleRuralTask(idx) {
+      if (ruralDone.includes(idx)) ruralDone = ruralDone.filter(i => i !== idx);
+      else ruralDone.push(idx);
+      try { localStorage.setItem('trisector_rural_checklist', JSON.stringify(ruralDone)); } catch (e) {}
+      renderRuralChecklist();
+    }
+
+    function renderRuralChecklist() {
+      document.getElementById('rural-check-count').textContent = `${ruralDone.length} / ${ruralTasks.length} Done`;
+      document.getElementById('rural-checklist').innerHTML = ruralTasks.map((task, idx) => {
+        const checked = ruralDone.includes(idx);
+        return `
+          <label class="flex items-center gap-2.5 p-2.5 rounded-xl bg-white border ${checked ? 'border-emerald-400' : 'border-slate-200'} cursor-pointer text-xs">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleRuralTask(${idx})" class="w-4 h-4 accent-emerald-600 shrink-0" />
+            <span class="${checked ? 'line-through text-slate-400' : 'text-slate-800 font-medium'}">${task}</span>
+          </label>
+        `;
+      }).join('');
+    }
+
+    // Environmental Risk Calculator (1 Single Recommended Next Step)
+    let latestEnvScore = 0;
+    let latestEnvLabel = 'Low';
+
+    function calculateEnvRisk() {
+      const flood = Number(document.getElementById('env-flood').value);
+      const water = Number(document.getElementById('env-water').value);
+      const chem = Number(document.getElementById('env-chem').value);
+      const soil = Number(document.getElementById('env-soil').value);
+      const nearby = Number(document.getElementById('env-nearby').value);
+      const score = flood + water + chem + soil + nearby;
+      latestEnvScore = score;
+
+      document.getElementById('env-score-num').textContent = score;
+      const bar = document.getElementById('env-score-bar');
+      const badge = document.getElementById('env-level-badge');
+      const summary = document.getElementById('env-summary-text');
+
+      bar.style.width = `${Math.max(4, score)}%`;
+      if (score <= 25) {
+        latestEnvLabel = 'Low';
+        bar.className = 'h-full bg-emerald-500 transition-all duration-300';
+        badge.className = 'ml-auto px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold';
+        badge.textContent = 'Low';
+        summary.textContent = 'Low baseline risk. Keep seasonal drainage checks and annual water testing on your calendar.';
+      } else if (score <= 55) {
+        latestEnvLabel = 'Moderate';
+        bar.className = 'h-full bg-amber-400 transition-all duration-300';
+        badge.className = 'ml-auto px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold';
+        badge.textContent = 'Moderate';
+        summary.textContent = 'Manageable site risks present. Focus on the single recommended step below first.';
+      } else {
+        latestEnvLabel = 'Elevated';
+        bar.className = 'h-full bg-rose-500 transition-all duration-300';
+        badge.className = 'ml-auto px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 text-xs font-bold';
+        badge.textContent = 'Elevated';
+        summary.textContent = 'Multiple environmental risks overlap here. Address the top priority below right away.';
+      }
+
+      // Pick ONE highest-risk driver for Recommended Next Step
+      const factors = [
+        { val: flood, title: 'Review FEMA flood mapping resources', desc: 'Verify your official flood zone and drainage path before the next heavy storm.', url: 'https://msc.fema.gov/portal/home', cta: 'Open FEMA Flood Maps ↗' },
+        { val: water, title: 'Schedule a baseline drinking water test', desc: 'Check your local watershed and test private wells for bacteria, nitrates, and pH.', url: 'https://mywaterway.epa.gov/', cta: 'Open EPA Waterway Tool ↗' },
+        { val: chem, title: 'Add secondary containment for fuels & chemicals', desc: 'Place drums, pesticides, and fuel cans on spill trays away from wells and ditches.', url: 'https://www.epa.gov/oil-spills-prevention-and-preparedness-regulations', cta: 'Open EPA Storage Guide ↗' },
+        { val: soil, title: 'Pull your USDA soil & erosion map', desc: 'Use USDA Web Soil Survey to check drainage ratings and plan buffer strips.', url: 'https://websoilsurvey.nrcs.usda.gov/', cta: 'Open USDA Soil Survey ↗' },
+        { val: nearby, title: 'Check local watershed & runoff advisories', desc: 'Review nearby water quality listings on EPA How’s My Waterway and save baseline photos.', url: 'https://mywaterway.epa.gov/', cta: 'Open EPA Waterway Tool ↗' }
+      ].sort((a, b) => b.val - a.val);
+
+      const top = factors[0].val > 0 ? factors[0] : {
+        title: 'Save your baseline FEMA & Soil maps',
+        desc: 'No immediate red flags! Bookmark your parcel’s FEMA Flood Map so you have it ready for insurance or planning.',
+        url: 'https://msc.fema.gov/portal/home',
+        cta: 'Open FEMA Flood Maps ↗'
+      };
+
+      document.getElementById('env-next-title').textContent = top.title;
+      document.getElementById('env-next-desc').textContent = top.desc;
+      const linkEl = document.getElementById('env-next-link');
+      linkEl.href = top.url;
+      linkEl.textContent = top.cta;
+
+      renderProgressDashboard();
+    }
+
+    // ====================================================================
+    // 5. GRANT READINESS TOOL (10 ITEMS + 1 RECOMMENDED NEXT STEP)
+    // ====================================================================
+    const grantItems = [
+      { label: 'Active EIN & legal entity / 501(c)(3) status in good standing', priority: 'High', step: 'Verify your EIN & Good Standing letter', desc: 'Almost every grant requires proof of active legal status before your application is even read.' },
+      { label: 'Unique Entity Identifier (UEI) & active SAM.gov registration (federal grants)', priority: 'High', step: 'Register for your free UEI on SAM.gov', desc: 'SAM.gov registration is free but can take 2–4 weeks—start this well before any federal deadline.' },
+      { label: 'Clean financial records (last 1–2 years P&L, balance sheet, or Form 990)', priority: 'High', step: 'Gather your last 2 years of financial statements', desc: 'Funders look for clean, consistent financial summaries to confirm you can manage award funds.' },
+      { label: 'Dedicated business/nonprofit bank account (separate from personal)', priority: 'High', step: 'Open a dedicated organization bank account', desc: 'Grant funds almost always require direct deposit into a separate organizational account.' },
+      { label: 'Clear 1-page project summary (problem, solution, measurable outcomes)', priority: 'High', step: 'Draft a reusable 1-page project summary', desc: 'Having a crisp 1-page overview makes it much faster to apply for multiple grants.' },
+      { label: 'Itemized project budget with realistic vendor quotes or estimates', priority: 'Medium', step: 'Collect 1–2 written quotes for your project budget', desc: 'Real vendor quotes make your budget far more credible to grant reviewers.' },
+      { label: 'Plan for matching funds or in-kind contributions (if required)', priority: 'Medium', step: 'Document potential match or volunteer hours', desc: 'Many conservation and community grants require a 10%–25% cash or in-kind match.' },
+      { label: '2–3 letters of support from community partners or local officials', priority: 'Medium', step: 'Ask 2 local partners for letters of support', desc: 'Local endorsements strengthen community and USDA/rural grant applications.' },
+      { label: 'Basic compliance readiness (insurance certs, safety/environmental plan)', priority: 'Medium', step: 'Organize your insurance & safety documents', desc: 'Use our Document Organizer to keep certificates ready to attach.' },
+      { label: 'Designated person responsible for tracking receipts and grant reports', priority: 'Low', step: 'Download our Grant Application Tracker', desc: 'Track deadlines, match rules, and post-award reporting dates in one spreadsheet.' }
+    ];
+    const grantChecked = new Set();
+
+    function renderGrantChecklist() {
+      document.getElementById('grant-checklist').innerHTML = grantItems.map((item, idx) => {
+        const checked = grantChecked.has(idx);
+        return `
+          <label class="flex items-start gap-3 p-3 rounded-xl border cursor-pointer ${checked ? 'bg-emerald-50 border-emerald-300' : 'bg-slate-50 border-slate-200 hover:bg-slate-100'}">
+            <input type="checkbox" ${checked ? 'checked' : ''} onchange="toggleGrant(${idx})" class="mt-0.5 w-4 h-4 accent-emerald-600 shrink-0" />
+            <div class="flex-1 text-xs sm:text-sm font-medium text-slate-800">
+              ${item.label}
+              <span class="ml-1.5 inline-block px-1.5 py-0.5 rounded text-[10px] font-bold ${item.priority === 'High' ? 'bg-rose-100 text-rose-700' : 'bg-slate-200 text-slate-600'}">${item.priority}</span>
+            </div>
+          </label>
+        `;
+      }).join('');
+      updateGrantScore();
+    }
+
+    function toggleGrant(idx) {
+      if (grantChecked.has(idx)) grantChecked.delete(idx);
+      else grantChecked.add(idx);
+      try { localStorage.setItem('trisector_grant_checked', JSON.stringify([...grantChecked])); } catch (e) {}
+      renderGrantChecklist();
+    }
+
+    function resetGrant() {
+      grantChecked.clear();
+      try { localStorage.removeItem('trisector_grant_checked'); } catch (e) {}
+      renderGrantChecklist();
+      showToast('Grant Readiness Checker reset.', 'sky');
+    }
+
+    function updateGrantScore() {
+      const pct = Math.round((grantChecked.size / grantItems.length) * 100);
+      document.getElementById('grant-score-num').textContent = `${pct}%`;
+      const badge = document.getElementById('grant-status-badge');
+      const text = document.getElementById('grant-status-text');
+
+      if (pct >= 80) {
+        badge.textContent = 'Ready to Apply';
+        badge.className = 'px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold';
+        text.textContent = 'Strong administrative foundation! You’re ready to focus on narratives and deadlines.';
+      } else if (pct >= 50) {
+        badge.textContent = 'Almost Ready';
+        badge.className = 'px-2.5 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold';
+        text.textContent = 'Knock out your remaining High Priority items before submitting.';
+      } else {
+        badge.textContent = 'Foundation Needed';
+        badge.className = 'px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-300 text-xs font-bold';
+        text.textContent = 'Build your core paperwork packet first so you aren’t disqualified on technicalities.';
+      }
+
+      const firstMissing = grantItems.find((_, idx) => !grantChecked.has(idx));
+      if (!firstMissing) {
+        document.getElementById('grant-next-title').textContent = 'You’re Grant-Ready! Start Tracking Deadlines';
+        document.getElementById('grant-next-desc').textContent = 'Download the Grant Application Tracker (.csv) to manage funders, deadlines, and reporting.';
+      } else {
+        document.getElementById('grant-next-title').textContent = firstMissing.step;
+        document.getElementById('grant-next-desc').textContent = firstMissing.desc;
+      }
+      renderProgressDashboard();
+    }
+
+    function runGrantNextAction() {
+      downloadTemplate('grant');
+    }
+
+    function copyGrantReport() {
+      const missing = grantItems.filter((_, idx) => !grantChecked.has(idx)).map((m, i) => `${i + 1}. [${m.priority}] ${m.label}`).join('\n');
+      copyTextFallback(`TriSector Toolkit — Grant Readiness (${Math.round((grantChecked.size / grantItems.length) * 100)}%)\n\nMissing:\n${missing || 'Ready to apply!'}`, 'Grant prep list copied!');
+    }
+
+    // ====================================================================
+    // 6. BUSINESS HEALTH CHECK (20-Q READINESS + 1 NEXT STEP)
+    // ====================================================================
+    const readinessPillars = [
+      {
+        name: 'Technology & Cyber',
+        questions: [
+          { q: 'Do you use multi-factor authentication (MFA) on email and banking?', action: 'Enable MFA on email and banking accounts', impact: 10, week: 1 },
+          { q: 'Are critical files backed up automatically to a separate drive or cloud?', action: 'Set up automated 3-2-1 backups for critical files', impact: 9, week: 4 },
+          { q: 'Are computers and phones updated regularly with security patches?', action: 'Turn on automatic OS and browser updates', impact: 7, week: 1 },
+          { q: 'Do you use unique passwords (via a password manager)?', action: 'Set up a password manager for core logins', impact: 8, week: 1 },
+          { q: 'Do you have a 1-page plan if an account or computer is hacked?', action: 'Print your 1-page Incident Response Sheet', impact: 6, week: 1 }
+        ]
+      },
+      {
+        name: 'Records & Organization',
+        questions: [
+          { q: 'Are licenses, permits, and tax records stored in one organized folder?', action: 'Organize licenses, permits, and tax files in one folder', impact: 8, week: 2 },
+          { q: 'Do you track renewal dates for insurance and permits?', action: 'Log renewal dates in the Document Organizer', impact: 7, week: 2 },
+          { q: 'Are workplace or site safety procedures written down?', action: 'Write down basic workplace or site safety steps', impact: 6, week: 2 },
+          { q: 'Can you pull up the last 3 years of financials within 15 minutes?', action: 'Archive the last 3 years of financials together', impact: 7, week: 2 },
+          { q: 'Do you review vendor or contractor agreements annually?', action: 'Schedule an annual review of key vendor agreements', impact: 5, week: 4 }
+        ]
+      },
+      {
+        name: 'Property & Environment',
+        questions: [
+          { q: 'Do you know your property’s official FEMA flood zone status?', action: 'Check your FEMA flood zone in Property Insights', impact: 8, week: 3 },
+          { q: 'Have you tested your water quality or reviewed your watershed?', action: 'Check EPA “How’s My Waterway?” or test well water', impact: 8, week: 3 },
+          { q: 'Are fuels, oils, or chemicals stored away from drains and wells?', action: 'Move fuels/chemicals onto secondary containment', impact: 9, week: 3 },
+          { q: 'Have you inspected your site for drainage or soil erosion?', action: 'Inspect culverts, ditches, and slopes after rain', impact: 6, week: 3 },
+          { q: 'Do you have a basic plan for severe storms or power outages?', action: 'Add utility shutoffs & storm steps to your 1-page plan', impact: 7, week: 3 }
+        ]
+      },
+      {
+        name: 'Operations & Continuity',
+        questions: [
+          { q: 'Could someone else run essential tasks if you were out for a week?', action: 'Write down top 5 weekly tasks for a backup person', impact: 8, week: 4 },
+          { q: 'Do you keep an updated list of vendors and emergency contacts?', action: 'Fill in the Vendor Tracking Sheet (.csv)', impact: 7, week: 1 },
+          { q: 'Do you have a plan or reserve for a 30-day operational disruption?', action: 'Calculate your 30-day essential operating cost', impact: 6, week: 4 },
+          { q: 'Are account recovery codes stored securely for leadership/family?', action: 'Store emergency recovery codes in a safe place', impact: 8, week: 2 },
+          { q: 'Do you test restoring a backup at least once a year?', action: 'Test restoring one critical file from backup this month', impact: 9, week: 4 }
+        ]
+      }
+    ];
+
+    const readinessAnswers = {};
+    let latestHealthScore = 0;
+
+    function getReadinessActionItems() {
+      const gaps = [];
+      readinessPillars.forEach((pillar, pIdx) => {
+        pillar.questions.forEach((item, qIdx) => {
+          const key = `${pIdx}-${qIdx}`;
+          const val = readinessAnswers[key];
+          if (val === 0 || val === 1) {
+            gaps.push({ key, pillar: pillar.name, action: item.action, week: item.week, priorityScore: item.impact + (val === 0 ? 5 : 1) });
+          }
+        });
+      });
+      return gaps.sort((a, b) => b.priorityScore - a.priorityScore);
+    }
+
+    function renderReadinessQuestions() {
+      const container = document.getElementById('readiness-questions');
+      let qNum = 1;
+      container.innerHTML = readinessPillars.map((pillar, pIdx) => `
+        <div class="space-y-2">
+          <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 border-b border-slate-200 pb-1.5">Area ${pIdx + 1}: ${pillar.name}</h3>
+          ${pillar.questions.map((item, qIdx) => {
+            const key = `${pIdx}-${qIdx}`;
+            const val = readinessAnswers[key];
+            const currentNum = qNum++;
+            return `
+              <div class="p-3 rounded-xl bg-slate-50 border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                <div class="text-xs sm:text-sm font-medium text-slate-800"><span class="font-bold text-slate-400 mr-1">${currentNum}.</span>${item.q}</div>
+                <div class="flex items-center gap-1 shrink-0">
+                  <button onclick="setReadinessAnswer('${key}', 2)" class="px-2.5 py-1 rounded-lg text-xs font-bold border ${val === 2 ? 'bg-emerald-600 text-white border-emerald-600' : 'bg-white text-slate-600 border-slate-300'}">Yes</button>
+                  <button onclick="setReadinessAnswer('${key}', 1)" class="px-2.5 py-1 rounded-lg text-xs font-bold border ${val === 1 ? 'bg-amber-500 text-white border-amber-500' : 'bg-white text-slate-600 border-slate-300'}">Partial</button>
+                  <button onclick="setReadinessAnswer('${key}', 0)" class="px-2.5 py-1 rounded-lg text-xs font-bold border ${val === 0 ? 'bg-rose-600 text-white border-rose-600' : 'bg-white text-slate-600 border-slate-300'}">No</button>
+                </div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `).join('');
+      updateReadinessScore();
+    }
+
+    function setReadinessAnswer(key, val) {
+      readinessAnswers[key] = val;
+      try { localStorage.setItem('trisector_readiness_answers', JSON.stringify(readinessAnswers)); } catch (e) {}
+      renderReadinessQuestions();
+    }
+
+    function resetReadiness() {
+      Object.keys(readinessAnswers).forEach(k => delete readinessAnswers[k]);
+      try { localStorage.removeItem('trisector_readiness_answers'); } catch (e) {}
+      renderReadinessQuestions();
+      showToast('Business Health Check reset.', 'sky');
+    }
+
+    function updateReadinessScore() {
+      const answeredCount = Object.keys(readinessAnswers).length;
+      document.getElementById('readiness-progress-text').textContent = `${answeredCount} / 20`;
+      document.getElementById('readiness-progress-bar').style.width = `${(answeredCount / 20) * 100}%`;
+
+      let totalPoints = 0;
+      const pillarScores = readinessPillars.map((pillar, pIdx) => {
+        let pPts = 0;
+        pillar.questions.forEach((_, qIdx) => {
+          const v = readinessAnswers[`${pIdx}-${qIdx}`];
+          if (typeof v === 'number') pPts += v;
+        });
+        totalPoints += pPts;
+        return { name: pillar.name, pct: Math.round((pPts / 10) * 100) };
+      });
+
+      const overallPct = Math.round((totalPoints / 40) * 100);
+      latestHealthScore = overallPct;
+      document.getElementById('readiness-score-num').textContent = `${overallPct}%`;
+      const badge = document.getElementById('readiness-tier-badge');
+      const summary = document.getElementById('readiness-summary-text');
+
+      if (answeredCount === 0) {
+        badge.textContent = 'Answer to Score';
+        badge.className = 'px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 text-xs font-bold';
+        summary.textContent = 'Answer the questions above to calculate your score and customize your 30-Day Action Plan.';
+      } else if (overallPct >= 80) {
+        badge.textContent = 'Strong';
+        badge.className = 'px-2.5 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-xs font-bold';
+        summary.textContent = 'Strong foundation! Click “Save Check-In Score” to record your progress.';
+      } else if (overallPct >= 50) {
+        badge.textContent = 'Building Momentum';
+        badge.className = 'px-2.5 py-0.5 rounded-full bg-amber-500/20 text-amber-300 text-xs font-bold';
+        summary.textContent = 'Good progress. Your gaps have been added to your 30-Day Action Plan.';
+      } else {
+        badge.textContent = 'Needs Attention';
+        badge.className = 'px-2.5 py-0.5 rounded-full bg-rose-500/20 text-rose-300 text-xs font-bold';
+        summary.textContent = 'Start with the single priority step on the right, then save your baseline check-in.';
+      }
+
+      document.getElementById('readiness-pillar-bars').innerHTML = pillarScores.map(p => `
+        <div>
+          <div class="flex justify-between text-xs mb-1">
+            <span class="font-semibold text-slate-200">${p.name}</span>
+            <span class="font-bold text-sky-300">${p.pct}%</span>
+          </div>
+          <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+            <div class="h-full ${p.pct >= 80 ? 'bg-emerald-400' : p.pct >= 50 ? 'bg-amber-400' : 'bg-rose-400'}" style="width: ${p.pct}%"></div>
+          </div>
+        </div>
+      `).join('');
+
+      // Single Recommended Next Step
+      const gaps = getReadinessActionItems();
+      if (answeredCount === 0) {
+        document.getElementById('health-next-title').textContent = 'Answer a few questions to unlock your top priority';
+        document.getElementById('health-next-desc').textContent = 'We’ll pick the single highest-impact action and build your 4-week roadmap.';
+      } else if (gaps.length === 0) {
+        document.getElementById('health-next-title').textContent = 'No major gaps found — save your check-in!';
+        document.getElementById('health-next-desc').textContent = 'Log your score in My Progress and review seasonal checklists each quarter.';
+      } else {
+        document.getElementById('health-next-title').textContent = gaps[0].action;
+        document.getElementById('health-next-desc').textContent = `Highest-impact fix from ${gaps[0].pillar}. Complete this first, then check it off in My Progress.`;
+      }
+
+      render30DayPlan();
+      renderProgressDashboard();
+    }
+
+    // ====================================================================
+    // 7. DOCUMENT ORGANIZER & INCIDENT PLAN BUILDER
+    // ====================================================================
+    const defaultOrganizerDocs = [
+      { id: 'd1', name: 'Backup Procedure & Recovery Log', ready: false, location: '', renewal: '' },
+      { id: 'd2', name: 'Insurance Policies (Property, Liability, Flood)', ready: false, location: '', renewal: '' },
+      { id: 'd3', name: 'Business License / EIN / 501(c)(3) Letter', ready: false, location: '', renewal: '' },
+      { id: 'd4', name: 'Last 3 Years Tax Returns / Financials', ready: false, location: '', renewal: '' },
+      { id: 'd5', name: '1-Page Incident Response & Emergency Contacts', ready: false, location: '', renewal: '' },
+      { id: 'd6', name: 'Property Deed, Survey & FEMA Flood Map PDF', ready: false, location: '', renewal: '' },
+      { id: 'd7', name: 'Well Water / Soil / Environmental Test Reports', ready: false, location: '', renewal: '' },
+      { id: 'd8', name: 'MFA Recovery Codes & Password Vault Backup', ready: false, location: '', renewal: '' }
+    ];
+    let organizerDocs = JSON.parse(JSON.stringify(defaultOrganizerDocs));
+
+    function renderDocumentOrganizer() {
+      document.getElementById('doc-organizer-body').innerHTML = organizerDocs.map((doc, idx) => `
+        <tr class="${doc.ready ? 'bg-emerald-50/40' : ''}">
+          <td class="py-2.5 pr-3"><input type="checkbox" ${doc.ready ? 'checked' : ''} onchange="updateOrganizerDoc(${idx}, 'ready', this.checked)" class="w-4 h-4 accent-emerald-600 cursor-pointer" /></td>
+          <td class="py-2.5 px-2 font-semibold ${doc.ready ? 'text-emerald-900' : 'text-slate-800'}">${doc.name}</td>
+          <td class="py-2.5 px-2"><input type="text" value="${(doc.location || '').replace(/"/g, '&quot;')}" oninput="updateOrganizerDoc(${idx}, 'location', this.value)" placeholder="e.g., Safe / Drive / Binder" class="w-full px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs" /></td>
+          <td class="py-2.5 pl-2"><input type="date" value="${doc.renewal || ''}" onchange="updateOrganizerDoc(${idx}, 'renewal', this.value)" class="px-2.5 py-1.5 rounded-lg border border-slate-200 bg-white text-xs" /></td>
+        </tr>
+      `).join('');
+    }
+
+    function updateOrganizerDoc(idx, field, val) {
+      organizerDocs[idx][field] = val;
+      try { localStorage.setItem('trisector_doc_organizer', JSON.stringify(organizerDocs)); } catch (e) {}
+      if (field === 'ready') renderDocumentOrganizer();
+    }
+
+    function exportDocumentOrganizer() {
+      const rows = ['Document,Ready,Storage Location,Renewal Date'];
+      organizerDocs.forEach(d => rows.push(`"${d.name}",${d.ready ? 'Yes' : 'No'},"${(d.location || '').replace(/"/g, '""')}","${d.renewal || ''}"`));
+      downloadFile('My_TriSector_Document_Organizer.csv', rows.join('\n'), 'text/csv;charset=utf-8');
+      showToast('Exported Document Organizer (.csv)!', 'emerald');
+    }
+
+    function getIncidentData() {
+      return {
+        org: document.getElementById('inc-org').value.trim(),
+        lead: document.getElementById('inc-lead').value.trim(),
+        backupContact: document.getElementById('inc-backup-contact').value.trim(),
+        it: document.getElementById('inc-it').value.trim(),
+        bank: document.getElementById('inc-bank').value.trim(),
+        backups: document.getElementById('inc-backups').value.trim(),
+        systems: document.getElementById('inc-systems').value.trim()
+      };
+    }
+
+    function updateIncidentPlan() {
+      const d = getIncidentData();
+      document.getElementById('prev-org').textContent = d.org || '[Your Organization / Property Name]';
+      document.getElementById('prev-date').textContent = `Updated ${new Date().toLocaleDateString()}`;
+      document.getElementById('prev-lead').textContent = d.lead || 'Not set yet';
+      document.getElementById('prev-backup-contact').textContent = d.backupContact || 'Not set yet';
+      document.getElementById('prev-it').textContent = d.it || 'Not set yet';
+      document.getElementById('prev-bank').textContent = d.bank || 'Not set yet';
+      document.getElementById('prev-backups').textContent = d.backups || 'Add where your offline/cloud backups are kept.';
+      document.getElementById('prev-systems').textContent = d.systems || 'Add key software accounts, utilities, or site shutoffs.';
+      try { localStorage.setItem('trisector_incident_plan', JSON.stringify(d)); } catch (e) {}
+    }
+
+    function buildIncidentPlainText() {
+      const d = getIncidentData();
+      return `TRISECTOR TOOLKIT — 1-PAGE INCIDENT RESPONSE PLAN
+===================================================
+Organization / Property: ${d.org || '[Not Specified]'}
+Last Updated: ${new Date().toLocaleDateString()}
+
+KEY CONTACTS
+- Primary Contact: ${d.lead || '[Not Set]'}
+- Backup Contact: ${d.backupContact || '[Not Set]'}
+- IT / Tech Support: ${d.it || '[Not Set]'}
+- Bank Fraud & Insurance: ${d.bank || '[Not Set]'}
+
+BACKUPS & ACCOUNT RECOVERY
+${d.backups || '[Not Set]'}
+
+CRITICAL SYSTEMS & SHUTOFFS
+${d.systems || '[Not Set]'}
+
+FIRST 30 MINUTES:
+1. Disconnect affected device from Wi-Fi/Ethernet (do not wipe it).
+2. Call Bank Fraud line immediately if accounts or wires are involved.
+3. Change email & banking passwords from a clean device and check MFA.
+4. Notify Primary Contact and IT Support; save timestamps & screenshots.
+`;
+    }
+
+    function downloadIncidentPlan() {
+      downloadFile('TriSector_Incident_Response_Plan.txt', buildIncidentPlainText());
+      showToast('Downloaded Incident Response Plan (.txt)!', 'emerald');
+    }
+
+    function copyIncidentPlan() {
+      copyTextFallback(buildIncidentPlainText(), 'Incident Response Plan copied!');
+    }
+
+    function resetIncidentForm() {
+      ['inc-org', 'inc-lead', 'inc-backup-contact', 'inc-it', 'inc-bank', 'inc-backups', 'inc-systems'].forEach(id => document.getElementById(id).value = '');
+      updateIncidentPlan();
+      showToast('Incident form cleared.', 'sky');
+    }
+
+    // ====================================================================
+    // 8. MY PROGRESS & IMPROVEMENT HISTORY (BROWSER LOCAL STORAGE)
+    // ====================================================================
+    let progressHistory = [];
+    const starterPlanTasks = [
+      { key: 'starter-1', week: 1, action: 'Turn on MFA for email and banking accounts' },
+      { key: 'starter-2', week: 1, action: 'Print your 1-Page Incident Response Sheet' },
+      { key: 'starter-3', week: 2, action: 'Log core files in the Document Organizer' },
+      { key: 'starter-4', week: 3, action: 'Check your FEMA flood zone & USDA soil report' },
+      { key: 'starter-5', week: 4, action: 'Test restoring 1 file from your backup' }
+    ];
+    let customTasks = [];
+    let planDone = [];
+
+    function computeCompositeReadinessScore() {
+      const answeredHealth = Object.keys(readinessAnswers).length;
+      if (answeredHealth > 0) return latestHealthScore;
+      // Fallback composite from Cyber + Grant + Env (inverted)
+      const cyberPct = Math.round((cyberChecked.size / 10) * 100);
+      const grantPct = Math.round((grantChecked.size / grantItems.length) * 100);
+      const envSafePct = Math.max(0, 100 - latestEnvScore);
+      return Math.round((cyberPct + grantPct + envSafePct) / 3);
+    }
+
+    function saveProgressSnapshot(sourceLabel) {
+      const now = new Date();
+      const monthYear = now.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
+      const exactDate = now.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      const score = computeCompositeReadinessScore();
+
+      const entry = {
+        id: Date.now(),
+        monthYear,
+        exactDate,
+        source: sourceLabel,
+        readinessScore: score,
+        cyber: cyberChecked.size,
+        grantPct: Math.round((grantChecked.size / grantItems.length) * 100),
+        envRisk: latestEnvScore
+      };
+
+      progressHistory.unshift(entry);
+      if (progressHistory.length > 25) progressHistory = progressHistory.slice(0, 25);
+      try { localStorage.setItem('trisector_progress_history', JSON.stringify(progressHistory)); } catch (e) {}
+      renderProgressDashboard();
+      showToast(`Saved Check-In (${monthYear} — Score: ${score}) to My Progress!`, 'emerald');
+    }
+
+    function clearHistoryLog() {
+      progressHistory = [];
+      try { localStorage.removeItem('trisector_progress_history'); } catch (e) {}
+      renderProgressDashboard();
+      showToast('Progress history cleared.', 'sky');
+    }
+
+    function renderProgressDashboard() {
+      // Update 4 tool score cards
+      document.getElementById('card-score-cyber').textContent = `${cyberChecked.size} / 10`;
+      document.getElementById('card-score-env').textContent = `${latestEnvLabel} (${latestEnvScore})`;
+      document.getElementById('card-score-grant').textContent = `${Math.round((grantChecked.size / grantItems.length) * 100)}%`;
+      document.getElementById('card-score-health').textContent = `${latestHealthScore}%`;
+
+      const lastEl = document.getElementById('prog-last-checkin');
+      const curEl = document.getElementById('prog-current-score');
+      const prevEl = document.getElementById('prog-prev-score');
+      const deltaEl = document.getElementById('prog-delta');
+      const homeSummary = document.getElementById('home-progress-summary');
+
+      if (progressHistory.length === 0) {
+        lastEl.textContent = 'Not Yet';
+        curEl.textContent = `${computeCompositeReadinessScore()}`;
+        prevEl.textContent = '--';
+        deltaEl.textContent = 'First Check-In';
+        deltaEl.className = 'text-lg sm:text-xl font-extrabold text-slate-400 mt-1';
+        homeSummary.textContent = 'Run any tool and save a check-in to start tracking your improvement over time.';
+      } else {
+        const latest = progressHistory[0];
+        const prev = progressHistory[1];
+        lastEl.textContent = latest.monthYear;
+        curEl.textContent = `${latest.readinessScore}`;
+
+        if (prev) {
+          prevEl.textContent = `${prev.readinessScore}`;
+          const diff = latest.readinessScore - prev.readinessScore;
+          deltaEl.textContent = diff > 0 ? `+${diff}` : `${diff}`;
+          deltaEl.className = `text-2xl sm:text-3xl font-extrabold mt-1 ${diff >= 0 ? 'text-emerald-400' : 'text-amber-400'}`;
+          homeSummary.textContent = `Last Check-In: ${latest.monthYear} • Readiness Score: ${latest.readinessScore} (${diff >= 0 ? '+' + diff : diff} from previous)`;
+        } else {
+          prevEl.textContent = '--';
+          deltaEl.textContent = 'Baseline';
+          deltaEl.className = 'text-lg sm:text-xl font-extrabold text-sky-400 mt-1';
+          homeSummary.textContent = `Last Check-In: ${latest.monthYear} • Readiness Score: ${latest.readinessScore} (Baseline Saved)`;
+        }
+      }
+
+      // Render history list
+      const histEl = document.getElementById('progress-history-list');
+      if (progressHistory.length === 0) {
+        histEl.innerHTML = `<div class="p-4 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-600">No saved check-ins yet. Click <strong>“+ Record Check-In Now”</strong> above or save from any tool to start your history.</div>`;
+      } else {
+        histEl.innerHTML = progressHistory.map((h, idx) => {
+          const older = progressHistory[idx + 1];
+          const diff = older ? h.readinessScore - older.readinessScore : null;
+          const diffBadge = diff === null
+            ? `<span class="px-2 py-0.5 rounded bg-slate-100 text-slate-600 text-[11px] font-bold">Baseline</span>`
+            : `<span class="px-2 py-0.5 rounded text-[11px] font-bold ${diff >= 0 ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}">${diff >= 0 ? '+' + diff : diff}</span>`;
+          return `
+            <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <div class="font-bold text-slate-900 text-sm">${h.exactDate} <span class="text-xs font-normal text-slate-500">• ${h.source}</span></div>
+                <div class="text-xs text-slate-600 mt-0.5">Cyber: ${h.cyber}/10 • Grant: ${h.grantPct}% • Env Risk: ${h.envRisk}/100</div>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="text-sm font-extrabold text-slate-900">Score: ${h.readinessScore}</span>
+                ${diffBadge}
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+    }
+
+    // 30-Day Action Plan
+    function addCustomPlanTask() {
+      const input = document.getElementById('custom-task-input');
+      const week = Number(document.getElementById('custom-task-week').value);
+      const text = input.value.trim();
+      if (!text) return;
+      customTasks.push({ key: `custom-${Date.now()}`, week, action: text });
+      input.value = '';
+      try { localStorage.setItem('trisector_custom_tasks', JSON.stringify(customTasks)); } catch (e) {}
+      render30DayPlan();
+      showToast('Added task to your Action Plan!', 'emerald');
+    }
+
+    function togglePlanTask(key) {
+      if (planDone.includes(key)) planDone = planDone.filter(k => k !== key);
+      else planDone.push(key);
+      try { localStorage.setItem('trisector_plan_done', JSON.stringify(planDone)); } catch (e) {}
+      render30DayPlan();
+    }
+
+    function getAllPlanTasks() {
+      const assessmentGaps = getReadinessActionItems();
+      const base = assessmentGaps.length > 0 ? assessmentGaps : starterPlanTasks;
+      return [...base, ...customTasks];
+    }
+
+    function render30DayPlan() {
+      const planBox = document.getElementById('readiness-30day-plan');
+      const tasks = getAllPlanTasks();
+      const doneCount = tasks.filter(t => planDone.includes(t.key)).length;
+      document.getElementById('plan-progress-badge').textContent = `${doneCount} / ${tasks.length} Done`;
+
+      const weekTitles = { 1: 'Week 1: Quick Wins', 2: 'Week 2: Records', 3: 'Week 3: Property', 4: 'Week 4: Backups' };
+      planBox.innerHTML = [1, 2, 3, 4].map(w => {
+        const items = tasks.filter(t => t.week === w);
+        return `
+          <div class="rounded-xl bg-slate-50 border border-slate-200 p-4 flex flex-col">
+            <div class="text-xs font-extrabold uppercase tracking-wider text-slate-800 border-b border-slate-200 pb-2 mb-3">${weekTitles[w]}</div>
+            ${items.length === 0
+              ? `<p class="text-xs text-emerald-700 font-medium">✓ All clear!</p>`
+              : `<div class="space-y-2.5">${items.map(item => {
+                  const checked = planDone.includes(item.key);
+                  return `
+                    <label class="flex items-start gap-2 text-xs cursor-pointer">
+                      <input type="checkbox" ${checked ? 'checked' : ''} onchange="togglePlanTask('${item.key}')" class="mt-0.5 w-3.5 h-3.5 accent-emerald-600 shrink-0" />
+                      <span class="${checked ? 'line-through text-slate-400' : 'text-slate-700 font-medium'}">${item.action}</span>
+                    </label>
+                  `;
+                }).join('')}</div>`
+            }
+          </div>
+        `;
+      }).join('');
+    }
+
+    function copy30DayPlan() {
+      const tasks = getAllPlanTasks();
+      const lines = ['TriSector Toolkit — My 30-Day Action Plan', ''];
+      [1, 2, 3, 4].forEach(w => {
+        const items = tasks.filter(t => t.week === w);
+        if (items.length > 0) {
+          lines.push(`WEEK ${w}:`);
+          items.forEach(item => lines.push(`  [${planDone.includes(item.key) ? 'x' : ' '}] ${item.action}`));
+          lines.push('');
+        }
+      });
+      copyTextFallback(lines.join('\n'), '30-Day Action Plan copied!');
+    }
+
+    // -------------------- SUPPORT / DONATION WIDGET --------------------
+    let selectedDonation = 15;
+    function selectDonation(amount) {
+      selectedDonation = amount;
+      document.getElementById('selected-don-label').textContent = `$${amount}`;
+      document.querySelectorAll('.don-btn').forEach(btn => {
+        btn.className = btn.textContent.trim() === `$${amount}`
+          ? 'don-btn py-2 rounded-xl bg-emerald-500 text-slate-950 text-sm font-bold border border-emerald-400'
+          : 'don-btn py-2 rounded-xl bg-white/10 hover:bg-white/20 text-sm font-bold border border-white/15';
+      });
+    }
+
+    function triggerDonation() {
+      showToast(`Thank you! Ready to link this $${selectedDonation} button to your Stripe, PayPal, or Ko-fi page.`, 'emerald');
+    }
+
+    // -------------------- LOAD LOCAL STORAGE --------------------
+    function loadAllSavedState() {
+      try {
+        const sDone = localStorage.getItem('trisector_seasonal_done');
+        if (sDone) seasonalDone = JSON.parse(sDone);
+
+        const docs = localStorage.getItem('trisector_doc_organizer');
+        if (docs) organizerDocs = JSON.parse(docs);
+
+        const inc = localStorage.getItem('trisector_incident_plan');
+        if (inc) {
+          const d = JSON.parse(inc);
+          document.getElementById('inc-org').value = d.org || '';
+          document.getElementById('inc-lead').value = d.lead || '';
+          document.getElementById('inc-backup-contact').value = d.backupContact || '';
+          document.getElementById('inc-it').value = d.it || '';
+          document.getElementById('inc-bank').value = d.bank || '';
+          document.getElementById('inc-backups').value = d.backups || '';
+          document.getElementById('inc-systems').value = d.systems || '';
+        }
+
+        const prop = localStorage.getItem('trisector_property_profile');
+        if (prop) {
+          savedProperty = JSON.parse(prop);
+          document.getElementById('prop-label').value = savedProperty.label || '';
+          document.getElementById('prop-county').value = savedProperty.county || '';
+          document.getElementById('prop-state').value = savedProperty.state || '';
+          document.getElementById('prop-zip').value = savedProperty.zip || '';
+          document.getElementById('prop-notes').value = savedProperty.notes || '';
+        }
+
+        const rural = localStorage.getItem('trisector_rural_checklist');
+        if (rural) ruralDone = JSON.parse(rural);
+
+        const rAns = localStorage.getItem('trisector_readiness_answers');
+        if (rAns) Object.assign(readinessAnswers, JSON.parse(rAns));
+
+        const pDone = localStorage.getItem('trisector_plan_done');
+        if (pDone) planDone = JSON.parse(pDone);
+
+        const cTasks = localStorage.getItem('trisector_custom_tasks');
+        if (cTasks) customTasks = JSON.parse(cTasks);
+
+        const cChk = localStorage.getItem('trisector_cyber_checked');
+        if (cChk) JSON.parse(cChk).forEach(i => cyberChecked.add(i));
+
+        const gChk = localStorage.getItem('trisector_grant_checked');
+        if (gChk) JSON.parse(gChk).forEach(i => grantChecked.add(i));
+
+        const hist = localStorage.getItem('trisector_progress_history');
+        if (hist) progressHistory = JSON.parse(hist);
+      } catch (e) {}
+    }
+
+    // -------------------- INITIALIZE --------------------
+    window.addEventListener('DOMContentLoaded', () => {
+      loadAllSavedState();
+      selectSeason(detectCurrentSeason());
+      renderDocumentOrganizer();
+      updateIncidentPlan();
+      renderPropertyLinks();
+      renderRuralChecklist();
+      renderReadinessQuestions();
+      renderCyberQuestions();
+      calculateEnvRisk();
+      renderGrantChecklist();
+      render30DayPlan();
+      renderProgressDashboard();
+    });
+  </script>
+</body>
+</html>
